@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/cs/index.html", "permanent": false }
+  ]
+}
