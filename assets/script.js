@@ -1,3 +1,5 @@
+import { animate, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
+
 document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.querySelector('.nav-mobile');
@@ -54,6 +56,105 @@ document.addEventListener('DOMContentLoaded', function () {
           button.disabled = false;
           button.textContent = originalLabel;
         });
+    });
+  }
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || typeof animate !== 'function') return;
+
+  // ---------- Count a fact number up from 0 (keeps "04"-style zero padding) ----------
+  // Motion's DOM animate() runs on the native Web Animations API here, which doesn't
+  // expose a per-frame onUpdate hook — so the count-up itself is a small plain timer loop.
+  function animateFactNumber(numEl, delaySeconds) {
+    var raw = numEl.textContent.trim();
+    if (!/^\d+$/.test(raw)) return;
+    var pad = raw.length;
+    var target = parseInt(raw, 10);
+    var duration = 900;
+    var stepMs = 16;
+    numEl.textContent = '0'.repeat(pad);
+    setTimeout(function () {
+      var elapsed = 0;
+      var timer = setInterval(function () {
+        elapsed += stepMs;
+        var progress = Math.min(elapsed / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        numEl.textContent = String(Math.round(eased * target)).padStart(pad, '0');
+        if (progress >= 1) clearInterval(timer);
+      }, stepMs);
+    }, delaySeconds * 1000);
+  }
+
+  function animateFacts(facts, startDelay) {
+    facts.forEach(function (fact, i) {
+      var delay = startDelay + i * 0.08;
+      animate(fact, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: delay, ease: 'easeOut' });
+      var numEl = fact.querySelector('.fact-num');
+      if (numEl) animateFactNumber(numEl, delay);
+    });
+  }
+
+  // ---------- On-load entrances for whichever hero this page has ----------
+  var heroInner = Array.from(document.querySelectorAll('.hero-eyebrow, .hero-title, .hero-sub, .hero-actions'));
+  if (heroInner.length) {
+    animate(heroInner, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: stagger(0.08), ease: 'easeOut' });
+  }
+  animateFacts(document.querySelectorAll('.hero-fact'), heroInner.length * 0.08);
+
+  var detailInner = Array.from(document.querySelectorAll('.detail-eyebrow, .detail-title'));
+  if (detailInner.length) {
+    animate(detailInner, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, delay: stagger(0.08), ease: 'easeOut' });
+  }
+
+  var pageTitle = document.querySelector('.page-title');
+  if (pageTitle) {
+    animate(pageTitle, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, ease: 'easeOut' });
+  }
+
+  // ---------- Scroll-triggered reveals below the fold ----------
+  // Plain IntersectionObserver drives the trigger; Motion's animate() does the tween.
+  function revealOnce(el, threshold, run) {
+    if (!el) return;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            run();
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: threshold }
+    );
+    observer.observe(el);
+  }
+
+  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top').forEach(function (el) {
+    revealOnce(el, 0.2, function () {
+      animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.5, ease: 'easeOut' });
+    });
+  });
+
+  // Business rows: each fades in from the left as it individually scrolls into view.
+  document.querySelectorAll('.biz-row').forEach(function (row) {
+    revealOnce(row, 0.3, function () {
+      animate(row, { opacity: [0, 1], x: [-24, 0] }, { duration: 0.45, ease: 'easeOut' });
+    });
+  });
+
+  var timelineGrid = document.querySelector('.timeline-grid');
+  var timelineItems = document.querySelectorAll('.timeline-item');
+  if (timelineGrid && timelineItems.length) {
+    revealOnce(timelineGrid, 0.2, function () {
+      animate(Array.from(timelineItems), { opacity: [0, 1], y: [20, 0] }, { duration: 0.45, delay: stagger(0.08), ease: 'easeOut' });
+    });
+  }
+
+  var detailServices = document.querySelector('.detail-services');
+  var serviceBlocks = document.querySelectorAll('.service-block');
+  if (detailServices && serviceBlocks.length) {
+    revealOnce(detailServices, 0.2, function () {
+      animate(Array.from(serviceBlocks), { opacity: [0, 1], y: [20, 0] }, { duration: 0.45, delay: stagger(0.1), ease: 'easeOut' });
     });
   }
 });

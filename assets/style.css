@@ -45,12 +45,16 @@ img{max-width:100%;display:block}
 
 .nav-item-dropdown{position:relative}
 .nav-dropdown{
-  display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);
+  position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%) translateY(-6px);
   background:var(--white);border:1px solid rgba(14,17,22,.12);border-radius:2px;
   min-width:220px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.16);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease,visibility .16s;
 }
 .nav-item-dropdown:hover .nav-dropdown,
-.nav-item-dropdown:focus-within .nav-dropdown{display:block}
+.nav-item-dropdown:focus-within .nav-dropdown{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);
+}
 .nav-dropdown a{
   display:block;padding:11px 14px;font:500 13.5px var(--font-display);
   color:var(--ink);text-decoration:none;border-radius:2px;
@@ -64,9 +68,10 @@ img{max-width:100%;display:block}
 .btn-cta{
   font:600 13px var(--font-display);letter-spacing:.01em;color:#fff;
   background:var(--blue);padding:11px 20px;border-radius:2px;text-decoration:none;
-  white-space:nowrap;
+  white-space:nowrap;transition:background-color .15s ease,transform .15s ease;
 }
 .btn-cta:hover{background:var(--blue-light)}
+.btn-cta:active{transform:scale(.96)}
 
 .nav-toggle{display:none;flex-direction:column;gap:5px;width:26px;height:26px;justify-content:center;background:none;border:0;cursor:pointer;padding:0}
 .nav-toggle span{height:2px;background:var(--ink);border-radius:1px}
@@ -87,10 +92,12 @@ img{max-width:100%;display:block}
 .hero-title .accent-word{color:var(--blue)}
 .hero-sub{margin:0 0 38px;max-width:520px;font:400 18px/1.5 var(--font-display);color:rgba(14,17,22,.72)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn-solid{font:600 14px var(--font-display);color:#fff;background:var(--blue);padding:15px 26px;border-radius:2px;text-decoration:none}
+.btn-solid{font:600 14px var(--font-display);color:#fff;background:var(--blue);padding:15px 26px;border-radius:2px;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
 .btn-solid:hover{background:var(--blue-light)}
-.btn-outline{font:600 14px var(--font-display);color:var(--ink);border:1px solid rgba(14,17,22,.3);padding:15px 26px;border-radius:2px;text-decoration:none}
+.btn-solid:active{transform:scale(.97)}
+.btn-outline{font:600 14px var(--font-display);color:var(--ink);border:1px solid rgba(14,17,22,.3);padding:15px 26px;border-radius:2px;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
 .btn-outline:hover{background:rgba(14,17,22,.06);border-color:var(--ink)}
+.btn-outline:active{transform:scale(.97)}
 
 .hero-facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(14,17,22,.16)}
 .hero-fact{padding:26px 26px 30px 0;border-left:1px solid rgba(14,17,22,.16)}
@@ -161,8 +168,10 @@ img{max-width:100%;display:block}
 .btn-submit{
   display:block;width:100%;text-align:center;font:600 14px var(--font-display);color:#fff;
   background:var(--blue);padding:16px;border-radius:2px;border:0;cursor:pointer;
+  transition:background-color .15s ease,transform .15s ease;
 }
 .btn-submit:hover{background:var(--blue-light)}
+.btn-submit:active{transform:scale(.98)}
 .btn-submit:disabled{opacity:.6;cursor:not-allowed}
 .form-note{margin:14px 0 0;font:400 13px/1.5 var(--font-display);color:rgba(14,17,22,.55)}
 .form-note.is-success{color:var(--blue);font-weight:600}
@@ -241,10 +250,12 @@ img{max-width:100%;display:block}
   .form-row{grid-template-columns:1fr}
 
   .nav-mobile{
-    position:fixed;inset:74px 0 0 0;background:var(--paper);z-index:40;
+    display:block;position:fixed;inset:74px 0 0 0;background:var(--paper);z-index:40;
     padding:20px;overflow-y:auto;
+    transform:translateX(100%);visibility:hidden;
+    transition:transform .28s ease,visibility .28s;
   }
-  .nav-mobile.is-open{display:block}
+  .nav-mobile.is-open{transform:translateX(0);visibility:visible}
   .nav-mobile ul{list-style:none;margin:0;padding:0}
   .nav-mobile > ul > li{border-bottom:1px solid rgba(14,17,22,.14)}
   .nav-mobile a{display:block;padding:16px 4px;color:var(--ink);text-decoration:none;font:500 16px var(--font-display)}
