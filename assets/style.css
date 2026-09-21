@@ -151,7 +151,8 @@ img{max-width:100%;display:block}
 
 .corridor-map-wrap{background:#fff;border:1px solid rgba(14,17,22,.14);background-image:linear-gradient(90deg,rgba(14,17,22,.05) 1px,transparent 1px);background-size:60px 100%}
 .corridor-map{display:block;width:100%;height:auto}
-.corridor-line{stroke:var(--blue);stroke-opacity:.3;stroke-width:1.4;fill:none}
+.corridor-country path{fill:var(--paper);stroke:rgba(14,17,22,.22);stroke-width:1.2}
+.corridor-line{stroke:var(--blue);stroke-opacity:.35;stroke-width:1.4;fill:none}
 .corridor-marker circle{transition:r .15s ease;fill:var(--blue)}
 .corridor-marker.is-hq circle{fill:var(--ink)}
 .corridor-marker:hover circle{r:7}
