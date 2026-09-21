@@ -141,6 +141,24 @@ img{max-width:100%;display:block}
 .biz-more{justify-self:end;font:600 12px var(--font-mono);letter-spacing:.14em;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(14,17,22,.3);padding-bottom:3px;align-self:start;margin-top:7px}
 .biz-more:hover{color:var(--blue);border-color:var(--blue)}
 
+/* ---------- Warehouse network map (homepage) ---------- */
+.corridor{background:var(--paper);padding:88px 44px 96px;border-bottom:1px solid rgba(14,17,22,.12)}
+.corridor-grid{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start}
+.corridor-text{margin:14px 0 0;font:400 16px/1.6 var(--font-display);color:rgba(14,17,22,.72);max-width:400px}
+.corridor-stats{display:flex;gap:34px;margin-top:28px;flex-wrap:wrap}
+.corridor-stat-num{font:600 34px/1 var(--font-display);color:var(--blue);letter-spacing:-.02em}
+.corridor-stat-label{margin-top:6px;font:500 10px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
+
+.corridor-map-wrap{background:#fff;border:1px solid rgba(14,17,22,.14);background-image:linear-gradient(90deg,rgba(14,17,22,.05) 1px,transparent 1px);background-size:60px 100%}
+.corridor-map{display:block;width:100%;height:auto}
+.corridor-line{stroke:var(--blue);stroke-opacity:.3;stroke-width:1.4;fill:none}
+.corridor-marker circle{transition:r .15s ease;fill:var(--blue)}
+.corridor-marker.is-hq circle{fill:var(--ink)}
+.corridor-marker:hover circle{r:7}
+.corridor-marker-label{font:600 12px var(--font-mono);fill:var(--ink);letter-spacing:.01em}
+.corridor-marker-sub{font:400 10.5px var(--font-mono);fill:rgba(14,17,22,.5);transition:fill .15s ease}
+.corridor-marker:hover .corridor-marker-sub{fill:var(--blue)}
+
 /* ---------- Contact ---------- */
 .contact{background:var(--paper);padding:96px 44px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
@@ -237,7 +255,7 @@ img{max-width:100%;display:block}
   .site-header{padding:0 20px}
   .hero{padding:44px 20px 0}
   .detail-hero{padding:44px 20px}
-  .mission,.business,.contact,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
+  .mission,.business,.contact,.corridor,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
   .mission-grid{grid-template-columns:1fr;gap:16px}
   .biz-row{grid-template-columns:1fr;gap:14px}
   .biz-photo{width:100%}
@@ -245,6 +263,8 @@ img{max-width:100%;display:block}
   .hero-facts{grid-template-columns:1fr 1fr;gap:20px 24px}
   .hero-fact{border-left:0;padding:16px 0 0;border-top:1px solid rgba(14,17,22,.16)}
   .contact-grid{grid-template-columns:1fr;gap:40px}
+  .corridor-grid{grid-template-columns:1fr;gap:32px}
+  .corridor-text{max-width:none}
   .overview-grid{grid-template-columns:1fr;gap:40px}
   .photo-block{height:300px}
   .timeline-grid{grid-template-columns:1fr 1fr;gap:24px}

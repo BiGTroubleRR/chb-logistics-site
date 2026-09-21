@@ -135,6 +135,19 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // Warehouse network map: lines draw in first, then each marker pops in in sequence.
+  var corridorMap = document.querySelector('.corridor-map');
+  if (corridorMap) {
+    revealOnce(corridorMap, 0.2, function () {
+      var lines = corridorMap.querySelectorAll('.corridor-line path');
+      var markers = corridorMap.querySelectorAll('.corridor-marker');
+      animate(Array.from(lines), { opacity: [0, 1] }, { duration: 0.5, delay: stagger(0.05), ease: 'easeOut' });
+      setTimeout(function () {
+        animate(Array.from(markers), { opacity: [0, 1] }, { duration: 0.35, delay: stagger(0.06), ease: 'easeOut' });
+      }, 250);
+    });
+  }
+
   // Business rows: each fades in from the left as it individually scrolls into view.
   document.querySelectorAll('.biz-row').forEach(function (row) {
     revealOnce(row, 0.3, function () {
