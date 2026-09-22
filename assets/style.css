@@ -87,9 +87,9 @@ img{max-width:100%;display:block}
 /* ---------- Hero (inspired by 1a: paper + hairline grid, blue as accent only) ---------- */
 .hero{position:relative;background:var(--paper);overflow:hidden;padding:78px 44px 0;background-image:linear-gradient(90deg,rgba(14,17,22,.07) 1px,transparent 1px);background-size:120px 100%}
 .hero-photo{
-  position:absolute;top:0;right:0;bottom:125px;width:min(36%,420px);z-index:0;
-  -webkit-mask-image:linear-gradient(to right,transparent,black 8%);
-  mask-image:linear-gradient(to right,transparent,black 8%);
+  position:absolute;top:0;right:0;bottom:125px;width:min(50%,900px);z-index:0;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 22%);
+  mask-image:linear-gradient(to right,transparent,black 22%);
 }
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .hero-inner{position:relative;z-index:1;max-width:1000px;padding-bottom:56px}
@@ -265,6 +265,9 @@ img{max-width:100%;display:block}
 .service-block p{margin:0;font:400 17px/1.6 var(--font-display);color:rgba(14,17,22,.72);max-width:680px}
 
 /* ---------- Responsive ---------- */
+@media (max-width:1200px){
+  .hero-photo{width:min(38%,460px)}
+}
 @media (max-width:960px){
   .nav-links,.lang-switch,.btn-cta{display:none}
   .nav-toggle{display:flex}
