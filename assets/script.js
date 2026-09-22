@@ -99,6 +99,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (heroInner.length) {
     animate(heroInner, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: stagger(0.08), ease: 'easeOut' });
   }
+  var heroPhoto = document.querySelector('.hero-photo');
+  if (heroPhoto) {
+    animate(heroPhoto, { opacity: [0, 1] }, { duration: 0.8, delay: 0.2, ease: 'easeOut' });
+  }
   animateFacts(document.querySelectorAll('.hero-fact'), heroInner.length * 0.08);
 
   var detailInner = Array.from(document.querySelectorAll('.detail-eyebrow, .detail-title'));
