@@ -175,6 +175,18 @@ img{max-width:100%;display:block}
 .watch-caption-title{font:600 15px var(--font-display);color:var(--ink);margin-bottom:4px}
 .watch-caption-sub{font:500 10px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
 
+/* ---------- Network (partner facilities) ---------- */
+.network{background:var(--paper);padding:80px 44px 96px;border-bottom:1px solid rgba(14,17,22,.12)}
+.network-intro{margin:0 0 32px;max-width:640px;font:400 17px/1.6 var(--font-display);color:rgba(14,17,22,.72)}
+.network-feature{margin-bottom:24px;border:1px solid rgba(14,17,22,.14)}
+.network-feature img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover}
+.network-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.network-card{background:#fff;border:1px solid rgba(14,17,22,.14);overflow:hidden}
+.network-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.network-caption{padding:16px 20px}
+.network-caption-title{font:600 15px var(--font-display);color:var(--ink);margin-bottom:4px}
+.network-caption-sub{font:500 10px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
+
 /* ---------- Contact ---------- */
 .contact{background:var(--paper);padding:96px 44px}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
@@ -275,7 +287,7 @@ img{max-width:100%;display:block}
   .hero{padding:44px 20px 0}
   .hero-photo{display:none}
   .detail-hero{padding:44px 20px}
-  .mission,.business,.contact,.corridor,.watch,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
+  .mission,.business,.contact,.corridor,.watch,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
   .mission-grid{grid-template-columns:1fr;gap:16px}
   .biz-row{grid-template-columns:1fr;gap:14px}
   .biz-photo{width:100%}
@@ -286,6 +298,8 @@ img{max-width:100%;display:block}
   .corridor-grid{grid-template-columns:1fr;gap:32px}
   .corridor-text{max-width:none}
   .watch-grid{grid-template-columns:1fr;gap:24px}
+  .network-grid{grid-template-columns:1fr;gap:24px}
+  .network-feature img{max-height:none}
   .overview-grid{grid-template-columns:1fr;gap:40px}
   .photo-block{height:300px}
   .timeline-grid{grid-template-columns:1fr 1fr;gap:24px}

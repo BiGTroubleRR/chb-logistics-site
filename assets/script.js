@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
     observer.observe(el);
   }
 
-  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .watch-grid').forEach(function (el) {
+  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .watch-grid, .network-grid').forEach(function (el) {
     revealOnce(el, 0.2, function () {
       animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.5, ease: 'easeOut' });
     });
