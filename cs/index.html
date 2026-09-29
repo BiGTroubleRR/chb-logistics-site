@@ -98,10 +98,26 @@
       </div>
       <div class="corridor-map-wrap">
         <svg class="corridor-map" viewBox="0 0 760 460" role="img" aria-label="Mapa skladové sítě CHB v České republice, na Slovensku a v Maďarsku, s reálnými obrysy zemí">
+          <defs>
+            <pattern id="flag-cz" patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1" preserveAspectRatio="none">
+              <rect width="1" height=".5" fill="#ffffff"/><rect y=".5" width="1" height=".5" fill="#D7141A"/><path d="M0 0L.5 .5L0 1Z" fill="#11457E"/>
+            </pattern>
+            <pattern id="flag-sk" patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1" preserveAspectRatio="none">
+              <rect width="1" height=".3334" fill="#ffffff"/><rect y=".3333" width="1" height=".3334" fill="#0B4EA2"/><rect y=".6666" width="1" height=".3334" fill="#EE1C25"/>
+            </pattern>
+            <pattern id="flag-hu" patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="1" height="1" preserveAspectRatio="none">
+              <rect width="1" height=".3334" fill="#CD2A3E"/><rect y=".3333" width="1" height=".3334" fill="#ffffff"/><rect y=".6666" width="1" height=".3334" fill="#436F4D"/>
+            </pattern>
+          </defs>
           <g class="corridor-country">
-            <path d="M355.3,218.5 L333.1,204.8 L310.5,208.6 L273.3,186.5 L256.3,191.9 L229.3,221.5 L193.6,198.2 L166.5,167.1 L142.0,149.7 L136.9,119.1 L128.5,97.6 L163.4,81.9 L181.2,63.8 L215.7,49.8 L227.8,36.0 L240.5,44.3 L261.9,36.8 L284.7,60.1 L320.6,66.4 L317.6,86.3 L343.7,101.3 L350.9,82.6 L383.8,90.7 L388.4,113.4 L424.1,117.7 L446.2,153.4 L431.9,153.5 L424.4,166.5 L413.4,169.7 L410.3,186.1 L401.1,189.6 L399.8,196.3 L383.3,203.8 L362.1,202.6 L355.3,218.5 Z"></path>
-            <path d="M446.2,153.4 L448.9,157.8 L468.7,147.9 L492.9,173.6 L521.3,158.1 L544.0,165.5 L578.5,155.3 L624.2,183.1 L610.9,202.0 L601.5,231.2 L591.2,238.6 L539.8,216.6 L524.0,221.0 L512.8,238.0 L490.2,247.1 L485.0,242.4 L461.6,253.7 L442.5,255.8 L438.7,270.4 L398.3,279.2 L380.6,271.3 L356.2,252.8 L351.4,227.7 L355.3,218.5 L362.1,202.6 L383.3,203.8 L399.8,196.3 L401.1,189.6 L410.3,186.1 L413.4,169.7 L424.4,166.5 L431.9,153.5 L446.2,153.4 Z"></path>
-            <path d="M318.8,344.9 L334.8,298.2 L325.5,282.5 L352.5,282.4 L356.2,252.8 L380.6,271.3 L398.3,279.2 L438.7,270.4 L442.5,255.8 L461.6,253.7 L485.0,242.4 L490.2,247.1 L512.8,238.0 L524.0,221.0 L539.8,216.6 L591.2,238.6 L601.5,231.2 L628.2,250.9 L631.5,270.3 L602.2,285.5 L579.4,334.6 L550.4,383.7 L511.9,397.4 L481.9,394.1 L445.1,413.2 L427.1,424.0 L387.4,410.1 L351.5,379.0 L336.3,370.1 L326.9,345.7 L318.8,344.9 Z"></path>
+            <path class="country-cz" d="M355.3,218.5 L333.1,204.8 L310.5,208.6 L273.3,186.5 L256.3,191.9 L229.3,221.5 L193.6,198.2 L166.5,167.1 L142.0,149.7 L136.9,119.1 L128.5,97.6 L163.4,81.9 L181.2,63.8 L215.7,49.8 L227.8,36.0 L240.5,44.3 L261.9,36.8 L284.7,60.1 L320.6,66.4 L317.6,86.3 L343.7,101.3 L350.9,82.6 L383.8,90.7 L388.4,113.4 L424.1,117.7 L446.2,153.4 L431.9,153.5 L424.4,166.5 L413.4,169.7 L410.3,186.1 L401.1,189.6 L399.8,196.3 L383.3,203.8 L362.1,202.6 L355.3,218.5 Z"></path>
+            <path class="country-sk" d="M446.2,153.4 L448.9,157.8 L468.7,147.9 L492.9,173.6 L521.3,158.1 L544.0,165.5 L578.5,155.3 L624.2,183.1 L610.9,202.0 L601.5,231.2 L591.2,238.6 L539.8,216.6 L524.0,221.0 L512.8,238.0 L490.2,247.1 L485.0,242.4 L461.6,253.7 L442.5,255.8 L438.7,270.4 L398.3,279.2 L380.6,271.3 L356.2,252.8 L351.4,227.7 L355.3,218.5 L362.1,202.6 L383.3,203.8 L399.8,196.3 L401.1,189.6 L410.3,186.1 L413.4,169.7 L424.4,166.5 L431.9,153.5 L446.2,153.4 Z"></path>
+            <path class="country-hu" d="M318.8,344.9 L334.8,298.2 L325.5,282.5 L352.5,282.4 L356.2,252.8 L380.6,271.3 L398.3,279.2 L438.7,270.4 L442.5,255.8 L461.6,253.7 L485.0,242.4 L490.2,247.1 L512.8,238.0 L524.0,221.0 L539.8,216.6 L591.2,238.6 L601.5,231.2 L628.2,250.9 L631.5,270.3 L602.2,285.5 L579.4,334.6 L550.4,383.7 L511.9,397.4 L481.9,394.1 L445.1,413.2 L427.1,424.0 L387.4,410.1 L351.5,379.0 L336.3,370.1 L326.9,345.7 L318.8,344.9 Z"></path>
+          </g>
+          <g class="corridor-flags" aria-hidden="true">
+            <path class="flag flag-cz" d="M355.3,218.5 L333.1,204.8 L310.5,208.6 L273.3,186.5 L256.3,191.9 L229.3,221.5 L193.6,198.2 L166.5,167.1 L142.0,149.7 L136.9,119.1 L128.5,97.6 L163.4,81.9 L181.2,63.8 L215.7,49.8 L227.8,36.0 L240.5,44.3 L261.9,36.8 L284.7,60.1 L320.6,66.4 L317.6,86.3 L343.7,101.3 L350.9,82.6 L383.8,90.7 L388.4,113.4 L424.1,117.7 L446.2,153.4 L431.9,153.5 L424.4,166.5 L413.4,169.7 L410.3,186.1 L401.1,189.6 L399.8,196.3 L383.3,203.8 L362.1,202.6 L355.3,218.5 Z" fill="url(#flag-cz)"></path>
+            <path class="flag flag-sk" d="M446.2,153.4 L448.9,157.8 L468.7,147.9 L492.9,173.6 L521.3,158.1 L544.0,165.5 L578.5,155.3 L624.2,183.1 L610.9,202.0 L601.5,231.2 L591.2,238.6 L539.8,216.6 L524.0,221.0 L512.8,238.0 L490.2,247.1 L485.0,242.4 L461.6,253.7 L442.5,255.8 L438.7,270.4 L398.3,279.2 L380.6,271.3 L356.2,252.8 L351.4,227.7 L355.3,218.5 L362.1,202.6 L383.3,203.8 L399.8,196.3 L401.1,189.6 L410.3,186.1 L413.4,169.7 L424.4,166.5 L431.9,153.5 L446.2,153.4 Z" fill="url(#flag-sk)"></path>
+            <path class="flag flag-hu" d="M318.8,344.9 L334.8,298.2 L325.5,282.5 L352.5,282.4 L356.2,252.8 L380.6,271.3 L398.3,279.2 L438.7,270.4 L442.5,255.8 L461.6,253.7 L485.0,242.4 L490.2,247.1 L512.8,238.0 L524.0,221.0 L539.8,216.6 L591.2,238.6 L601.5,231.2 L628.2,250.9 L631.5,270.3 L602.2,285.5 L579.4,334.6 L550.4,383.7 L511.9,397.4 L481.9,394.1 L445.1,413.2 L427.1,424.0 L387.4,410.1 L351.5,379.0 L336.3,370.1 L326.9,345.7 L318.8,344.9 Z" fill="url(#flag-hu)"></path>
           </g>
           <g class="corridor-line">
             <path d="M234.1,111.4 Q208.6,93.5 177.8,89.2"></path>
@@ -112,41 +128,41 @@
             <path d="M234.1,111.4 Q313.8,230.0 438.7,299.4"></path>
             <path d="M234.1,111.4 Q318.2,234.4 448.9,305.9"></path>
           </g>
-          <g class="corridor-marker is-hq">
+          <g data-country="cz" class="corridor-marker is-hq">
             <circle cx="234.1" cy="111.4" r="6"></circle>
             <text class="corridor-marker-label" x="246" y="105">Praha</text>
             <text class="corridor-marker-sub" x="246" y="120">Centrála</text>
           </g>
-          <g class="corridor-marker">
+          <g data-country="cz" class="corridor-marker">
             <circle cx="177.8" cy="89.2" r="5"></circle>
             <text class="corridor-marker-label" x="165" y="68" text-anchor="end">Kadaň</text>
             <text class="corridor-marker-sub" x="165" y="82" text-anchor="end">12 070 m²</text>
           </g>
-          <g class="corridor-marker">
+          <g data-country="cz" class="corridor-marker">
             <circle cx="191.1" cy="93.1" r="5"></circle>
             <text class="corridor-marker-label" x="191" y="132" text-anchor="middle">Žatec</text>
             <text class="corridor-marker-sub" x="191" y="146" text-anchor="middle">11 813 m²</text>
           </g>
-          <g class="corridor-marker">
+          <g data-country="cz" class="corridor-marker">
             <circle cx="425.1" cy="139.6" r="5"></circle>
             <text class="corridor-marker-label" x="437" y="133">Nošovice</text>
           </g>
-          <g class="corridor-marker">
+          <g data-country="sk" class="corridor-marker">
             <circle cx="413.0" cy="262.6" r="5"></circle>
             <text class="corridor-marker-label" x="425" y="246">Nové Zámky</text>
             <text class="corridor-marker-sub" x="425" y="261">6 000 m²</text>
           </g>
-          <g class="corridor-marker">
+          <g data-country="hu" class="corridor-marker">
             <circle cx="411.0" cy="280.3" r="5"></circle>
             <text class="corridor-marker-label" x="399" y="296" text-anchor="end">Komárom</text>
             <text class="corridor-marker-sub" x="399" y="311" text-anchor="end">17 230 m²</text>
           </g>
-          <g class="corridor-marker">
+          <g data-country="hu" class="corridor-marker">
             <circle cx="438.7" cy="299.4" r="5"></circle>
             <text class="corridor-marker-label" x="450" y="283">Biatorbágy</text>
             <text class="corridor-marker-sub" x="450" y="298">27 000 m²</text>
           </g>
-          <g class="corridor-marker">
+          <g data-country="hu" class="corridor-marker">
             <circle cx="448.9" cy="305.9" r="5"></circle>
             <text class="corridor-marker-label" x="461" y="322">Érd</text>
             <text class="corridor-marker-sub" x="461" y="337">53 000 m²</text>

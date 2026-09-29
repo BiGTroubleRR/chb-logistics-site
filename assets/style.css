@@ -321,12 +321,21 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .corridor-map-wrap{background:#fff;border:1px solid rgba(14,17,22,.14);background-image:linear-gradient(90deg,rgba(14,17,22,.05) 1px,transparent 1px);background-size:60px 100%}
 .corridor-map{display:block;width:100%;height:auto}
 .corridor-country path{fill:#f1f2f4;stroke:rgba(14,17,22,.22);stroke-width:1.2}
-.corridor-line{stroke:var(--blue);stroke-opacity:.35;stroke-width:1.4;fill:none}
+.corridor-line{stroke:var(--blue);stroke-opacity:.35;stroke-width:1.4;fill:none;pointer-events:none}
+/* flag tint: fades in over the hovered country, dots/lines/labels stay above it */
+.corridor-flags{pointer-events:none}
+.flag{opacity:0;stroke:none;transition:opacity .25s ease}
+@media (hover:hover){
+  .corridor-map:has(.country-cz:hover,.corridor-marker[data-country="cz"]:hover) .flag-cz,
+  .corridor-map:has(.country-sk:hover,.corridor-marker[data-country="sk"]:hover) .flag-sk,
+  .corridor-map:has(.country-hu:hover,.corridor-marker[data-country="hu"]:hover) .flag-hu{opacity:.5}
+}
+@media (prefers-reduced-motion:reduce){.flag{transition:none}}
 .corridor-marker circle{transition:r .15s ease;fill:var(--blue)}
 .corridor-marker.is-hq circle{fill:var(--ink)}
 .corridor-marker:hover circle{r:7}
-.corridor-marker-label{font:600 12px var(--font-mono);fill:var(--ink);letter-spacing:.01em}
-.corridor-marker-sub{font:400 10.5px var(--font-mono);fill:rgba(14,17,22,.5);transition:fill .15s ease}
+.corridor-marker-label{font:600 12px var(--font-mono);fill:var(--ink);letter-spacing:.01em;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.corridor-marker-sub{font:400 10.5px var(--font-mono);fill:rgba(14,17,22,.5);transition:fill .15s ease;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .corridor-marker:hover .corridor-marker-sub{fill:var(--blue)}
 
 /* ---------- Own fleet ---------- */
