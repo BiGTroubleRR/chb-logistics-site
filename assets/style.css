@@ -373,6 +373,8 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .network-card{background:#fff;border:1px solid rgba(14,17,22,.14);overflow:hidden}
 .network-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .network-caption{padding:16px 20px}
+/* the frame's hatch layer paints over the card background, so the caption gets its own white box, as wide as the photo */
+.network-card.frame .network-caption{background:#fff;position:relative}
 .network-caption-title{font:600 15px var(--font-display);color:var(--ink);margin-bottom:4px}
 .network-caption-sub{font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
 
@@ -437,6 +439,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .photo-block:has(img){border-style:solid;border-color:rgba(14,17,22,.14)}
 /* About page photos share the framed look of the business pages (brackets and hatch sit outside the box) */
 .photo-block.frame,.network-feature.frame,.network-card.frame{border:0;overflow:visible}
+.network-feature.frame{margin-bottom:68px}
 .photo-block.frame{display:block}
 
 .timeline{background:var(--ink);padding:88px 44px}
