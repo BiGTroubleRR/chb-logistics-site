@@ -425,8 +425,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .fact-table{display:grid;grid-template-columns:180px 1fr;border-top:1px solid rgba(14,17,22,.16)}
 .fact-table > div{padding:22px 0;font:400 19px/1.5 var(--font-display);color:var(--ink)}
 .fact-table > div.label{font:500 10px var(--font-mono);letter-spacing:.16em;color:rgba(14,17,22,.5)}
-.fact-table > div:nth-child(4n+3),
-.fact-table > div:nth-child(4n+4){border-top:1px solid rgba(14,17,22,.16)}
+.fact-table > div:nth-child(n+3){border-top:1px solid rgba(14,17,22,.16)}
 .pull-quote{margin:44px 0 0;font:400 26px/1.4 var(--font-display);letter-spacing:-.015em;color:var(--blue)}
 .photo-block{background:var(--placeholder);border:1px dashed rgba(14,17,22,.3);height:560px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .photo-block span{font:500 11px/1.7 var(--font-mono);letter-spacing:.12em;color:rgba(14,17,22,.55)}
