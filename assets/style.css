@@ -389,6 +389,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .service-block--feature .service-photo{aspect-ratio:16/9}
 .service-block--feature .service-text{display:grid;grid-template-columns:2fr 3fr;gap:56px;align-items:start}
 .service-block--feature h2{margin:0}
+.service-copy p + p{margin-top:14px}
 
 .service-gallery{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1440px;margin-top:56px}
 .service-shot{aspect-ratio:4/3}
