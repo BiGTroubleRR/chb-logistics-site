@@ -67,19 +67,21 @@ document.addEventListener('DOMContentLoaded', function () {
   // expose a per-frame onUpdate hook — so the count-up itself is a small plain timer loop.
   function animateFactNumber(numEl, delaySeconds) {
     var raw = numEl.textContent.trim();
-    if (!/^\d+$/.test(raw)) return;
-    var pad = raw.length;
-    var target = parseInt(raw, 10);
+    var match = /^(\d+)(\D*)$/.exec(raw);
+    if (!match) return;
+    var suffix = match[2]; // e.g. the "+" in "400+", kept through the count-up
+    var pad = match[1].length;
+    var target = parseInt(match[1], 10);
     var duration = 900;
     var stepMs = 16;
-    numEl.textContent = '0'.repeat(pad);
+    numEl.textContent = '0'.repeat(pad) + suffix;
     setTimeout(function () {
       var elapsed = 0;
       var timer = setInterval(function () {
         elapsed += stepMs;
         var progress = Math.min(elapsed / duration, 1);
         var eased = 1 - Math.pow(1 - progress, 3);
-        numEl.textContent = String(Math.round(eased * target)).padStart(pad, '0');
+        numEl.textContent = String(Math.round(eased * target)).padStart(pad, '0') + suffix;
         if (progress >= 1) clearInterval(timer);
       }, stepMs);
     }, delaySeconds * 1000);
