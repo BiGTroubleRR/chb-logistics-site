@@ -469,6 +469,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .fact-table{display:grid;grid-template-columns:220px 1fr;border-top:1px solid rgba(14,17,22,.16)}
 .fact-table > div{padding:22px 0;font:400 19px/1.5 var(--font-display);color:var(--ink)}
 .fact-table > div.label{font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
+.fact-table > div.accent{color:var(--blue)}
 .fact-table > div:nth-child(n+3){border-top:1px solid rgba(14,17,22,.16)}
 /* to-do marker for content still to be written: remove the element when the text is added */
 .pull-quote{margin:44px 0 0;font:400 26px/1.4 var(--font-display);letter-spacing:-.015em;color:var(--blue)}
