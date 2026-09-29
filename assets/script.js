@@ -234,10 +234,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var detailServices = document.querySelector('.detail-services');
-  if (detailServices) {
-    whenVisible(detailServices, function () {
-      detailServices.querySelectorAll('.service-block').forEach(function (block, i) { show(block, i * 0.1); });
-    });
-  }
+  // Business pages: every row reveals as it scrolls into view (they are tall, so not all at once).
+  document.querySelectorAll('.detail-services .service-block').forEach(function (block) {
+    whenVisible(block, function () { show(block, 0); });
+  });
 });

@@ -548,6 +548,15 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .banner-raillex-train img{object-position:center 46%}
 .banner-warehouse-aisle img{object-position:center 60%}
 .banner-dock-forwarding-wide img{object-position:center 55%}
+/* Zigzag rows: each text block sits beside its own photo, sides alternate */
+.service-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;padding:52px 0}
+.service-row:first-child{padding-top:10px}
+.service-row--reverse .frame{order:-1}
+.service-row .service-text{grid-template-columns:1fr;gap:16px}
+.service-row .frame img{aspect-ratio:3/2}
+.service-copy--list .biz-list{margin-top:0}
+.detail-services > .detail-banner{width:100%;margin:36px 0 28px}
+.detail-services > .detail-banner + .service-block{border-top:0}
 /* Manpower: text beside one larger photo */
 .detail-layout{display:grid;grid-template-columns:minmax(0,1fr) min(46%,640px);gap:72px;align-items:start;max-width:1440px}
 .detail-layout .service-block .service-text{grid-template-columns:1fr;gap:14px}
@@ -603,6 +612,10 @@ html.js:not(.js-ready) :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.
   .frame--flip::before{inset:12px 8px -12px -8px}
   .detail-banner{margin-top:56px}
   .detail-layout{grid-template-columns:1fr;gap:44px}
+  .service-row{grid-template-columns:1fr;gap:44px;padding:36px 0}
+  .service-row--reverse .frame{order:0}
+  .service-row:first-child{padding-top:6px}
+  .detail-services > .detail-banner{margin:28px 0 20px}
   .fact-table{grid-template-columns:1fr}
   .fact-table > div{padding:14px 0}
   .fact-table > div.label{padding-bottom:0}
