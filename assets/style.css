@@ -326,7 +326,6 @@ img{max-width:100%;display:block}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:46px;flex-wrap:wrap;gap:12px}
 .section-title{margin:0;font:600 clamp(32px,5vw,56px)/1 var(--font-display);letter-spacing:-.04em;color:var(--ink)}
 .section-title .accent-word{color:var(--blue);font-weight:800}
-.section-tag{font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.45)}
 
 .business{background:var(--paper);padding:80px 44px 24px}
 .biz-row{
