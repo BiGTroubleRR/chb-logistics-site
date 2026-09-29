@@ -49,11 +49,15 @@ img{max-width:100%;display:block}
   background:var(--white);border:1px solid rgba(14,17,22,.12);border-radius:2px;
   min-width:220px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.16);
   opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  /* Hide lags by .25s so a slightly off-path pointer doesn't lose the menu; show is instant (see :hover). */
+  transition:opacity .16s ease .25s,transform .16s ease .25s,visibility 0s linear .41s;
 }
+/* Invisible bridge over the 14px gap between the link and the panel so hover isn't dropped in transit. */
+.nav-dropdown::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .nav-item-dropdown:hover .nav-dropdown,
 .nav-item-dropdown:focus-within .nav-dropdown{
   opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);
+  transition-delay:0s;
 }
 .nav-dropdown a{
   display:block;padding:11px 14px;font:500 13.5px var(--font-display);
