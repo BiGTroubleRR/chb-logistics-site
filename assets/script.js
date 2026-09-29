@@ -226,4 +226,51 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.detail-services .service-block').forEach(function (block) {
     whenVisible(block, function () { show(block, 0); });
   });
+  // CTA band: types out questions a visitor might be asking, one after another. Runs only while it is on screen.
+  document.querySelectorAll('.cta-type').forEach(function (box) {
+    var questions = Array.from(box.querySelectorAll('.cta-type-q')).map(function (el) { return el.textContent.trim(); });
+    if (questions.length < 2) return;
+
+    var live = document.createElement('span');
+    live.className = 'cta-type-live';
+    live.setAttribute('aria-hidden', 'true');
+    var typed = document.createElement('span');
+    var cursor = document.createElement('span');
+    cursor.className = 'cta-type-cursor';
+    live.appendChild(typed);
+    live.appendChild(cursor);
+    box.appendChild(live);
+
+    var index = 0, pos = 0, deleting = false, timer = null, inView = false;
+
+    function step() {
+      var q = questions[index];
+      if (!deleting) {
+        pos++;
+        typed.textContent = q.slice(0, pos);
+        if (pos === q.length) { deleting = true; timer = setTimeout(step, 2200); return; }
+        timer = setTimeout(step, 45);
+      } else {
+        pos--;
+        typed.textContent = q.slice(0, pos);
+        if (pos === 0) { deleting = false; index = (index + 1) % questions.length; timer = setTimeout(step, 350); return; }
+        timer = setTimeout(step, 20);
+      }
+    }
+    function run() {
+      clearTimeout(timer);
+      if (inView && !document.hidden) {
+        box.classList.add('is-typing');
+        timer = setTimeout(step, 300);
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        run();
+      }, { threshold: 0.3 }).observe(box);
+      document.addEventListener('visibilitychange', run);
+    }
+  });
 });

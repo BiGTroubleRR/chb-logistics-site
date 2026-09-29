@@ -517,6 +517,14 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 
 .cta-band{background:var(--blue);padding:60px 44px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
 .cta-band p{margin:0;max-width:620px;font:600 clamp(22px,3.5vw,34px)/1.2 var(--font-display);letter-spacing:-.03em;color:#fff}
+/* Typewriter: every question sits in the same grid cell (invisible, only to size the box by the longest one),
+   the typed text is layered on top, so the band and the button never change height while it types. */
+.cta-type{display:grid}
+.cta-type-q,.cta-type-live{grid-area:1/1}
+.cta-type-q:not(:first-child){visibility:hidden}
+.cta-type.is-typing .cta-type-q:first-child{opacity:0}
+.cta-type-cursor{display:inline-block;width:2px;height:.95em;margin-left:3px;vertical-align:-.1em;background:#fff;animation:ctablink 1s steps(1) infinite}
+@keyframes ctablink{50%{opacity:0}}
 
 .mini-footer{background:var(--ink);padding:26px 44px;display:flex;align-items:center;justify-content:space-between;font:400 12px var(--font-mono);color:rgba(255,255,255,.42);border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap;gap:10px}
 
