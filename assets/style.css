@@ -538,6 +538,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .js .film.is-in{transition:none}
 .js .film.is-in::before{opacity:1;transition:opacity .5s ease-out var(--d,0s)}
 .js .hero-photo.is-in{transition-duration:.8s,.8s}
+.js .film-video.is-in{transition-duration:.3s,.3s}
 .js .biz-row.is-in{transition:opacity .45s ease-out var(--d,0s),transform .45s ease-out var(--d,0s),background .18s}
 .js .corridor-map.is-in{opacity:1;transform:none;transition:none}
 .js .corridor-map.is-in .corridor-line path{transition:opacity .5s ease-out calc(var(--k,0) * .05s)}
