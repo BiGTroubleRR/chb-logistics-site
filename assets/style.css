@@ -343,6 +343,26 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 
 /* ---------- Drone films (autoplay, muted, looping; started by script.js when in view) ---------- */
 .film{background:var(--paper);padding:48px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
+/* CHB blue behind the film: diagonal lines that thicken step by step into solid blue */
+.film{position:relative;overflow:hidden}
+.film::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(119deg,var(--blue) 0 1px,transparent 1px 10px) 0.0% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 1.4px,transparent 1.4px 10px) 9.091% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 1.8px,transparent 1.8px 10px) 18.182% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 2.3px,transparent 2.3px 10px) 27.273% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 2.9px,transparent 2.9px 10px) 36.364% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 3.6px,transparent 3.6px 10px) 45.455% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 4.4px,transparent 4.4px 10px) 54.545% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 5.3px,transparent 5.3px 10px) 63.636% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 6.3px,transparent 6.3px 10px) 72.727% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 7.5px,transparent 7.5px 10px) 81.818% 0/8.453% 100% no-repeat,
+    repeating-linear-gradient(119deg,var(--blue) 0 8.8px,transparent 8.8px 10px) 90.909% 0/8.453% 100% no-repeat,
+    linear-gradient(var(--blue),var(--blue)) 100.0% 0/8.453% 100% no-repeat;
+}
+.film--flip::before{transform:scaleX(-1)}
+.film-stage{position:relative;z-index:1}
 .film-video{
   --feather-x:10px;--feather-y:8px;
   display:block;width:100%;height:auto;aspect-ratio:21/9;max-height:min(480px,calc(100vh - 190px));object-fit:cover;background:#0E1116;border:0;
