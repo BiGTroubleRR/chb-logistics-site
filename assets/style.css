@@ -343,7 +343,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 
 /* ---------- Drone films (autoplay, muted, looping; started by script.js when in view) ---------- */
 .film{background:var(--paper);padding:48px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
-.film-video{display:block;width:min(100%,880px,calc((100vh - 190px) * 16 / 9));height:auto;aspect-ratio:16/9;margin:0 auto;background:#0E1116;border:1px solid rgba(14,17,22,.14)}
+.film-video{display:block;width:100%;height:auto;aspect-ratio:21/9;max-height:min(480px,calc(100vh - 190px));object-fit:cover;background:#0E1116;border:1px solid rgba(14,17,22,.14)}
 
 /* ---------- Network (partner facilities) ---------- */
 .network{background:var(--paper);padding:80px 44px 96px;border-bottom:1px solid rgba(14,17,22,.12)}
@@ -490,6 +490,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   .corridor-grid{grid-template-columns:1fr;gap:32px}
   .fleet-stats{grid-template-columns:1fr;margin-top:32px}
+  .film-video{aspect-ratio:16/9}
   .fleet-stat,.fleet-stat + .fleet-stat{padding:22px 0;border-left:0}
   .corridor-text{max-width:none}
   .network-grid{grid-template-columns:1fr;gap:24px}
