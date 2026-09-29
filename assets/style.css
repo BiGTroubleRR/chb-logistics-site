@@ -163,7 +163,7 @@ img{max-width:100%;display:block}
 /* ---------- Ticker (moving text, recolored to match the light theme) ---------- */
 @keyframes chbtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker{background:#fff;overflow:hidden;padding:13px 0;white-space:nowrap;border-top:1px solid rgba(14,17,22,.12);border-bottom:1px solid rgba(14,17,22,.12)}
-.ticker-track{display:inline-flex;gap:44px;animation:chbtick 26s linear infinite;font:500 11px var(--font-mono);letter-spacing:.18em;color:var(--blue)}
+.ticker-track{display:inline-flex;gap:44px;animation:chbtick 35s linear infinite;font:500 11px var(--font-mono);letter-spacing:.18em;color:var(--blue)}
 
 /* ---------- Mission strip ---------- */
 .mission{background:var(--paper);padding:96px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
