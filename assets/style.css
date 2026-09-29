@@ -8,8 +8,8 @@
   --ink:#0E1116;
   --placeholder:#c9c7c1;
   --white:#fff;
-  --font-display:'Familjen Grotesk', system-ui, sans-serif;
-  --font-mono:'IBM Plex Mono', monospace;
+  --font-display:'Open Sans', system-ui, sans-serif;
+  --font-mono:'Open Sans', system-ui, sans-serif;
 }
 
 *{box-sizing:border-box}
