@@ -1,5 +1,3 @@
-import { animate, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
-
 document.addEventListener('DOMContentLoaded', function () {
   // "X years on the market": derived from the founding month so it keeps itself current.
   document.querySelectorAll('[data-founded]').forEach(function (el) {
@@ -108,12 +106,38 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Everything below only adds the entrance/scroll animations; the CSS keeps those targets hidden
+  // until .is-in is added, so nothing flashes visible first (and nothing depends on an external library).
+  document.documentElement.classList.add('js-ready');
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion || typeof animate !== 'function') return;
+  if (reduceMotion) return;
+
+  function show(el, delaySeconds) {
+    if (!el) return;
+    el.style.setProperty('--d', (delaySeconds || 0) + 's');
+    el.classList.add('is-in');
+  }
+
+  // Reveal once, as soon as a small part of the element enters the screen (works for very tall blocks too).
+  function whenVisible(el, run) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { run(); return; }
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            run();
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' }
+    );
+    observer.observe(el);
+  }
 
   // ---------- Count a fact number up from 0 (keeps "04"-style zero padding) ----------
-  // Motion's DOM animate() runs on the native Web Animations API here, which doesn't
-  // expose a per-frame onUpdate hook — so the count-up itself is a small plain timer loop.
   function animateFactNumber(numEl, delaySeconds) {
     var raw = numEl.textContent.trim();
     var match = /^(\d+)(\D*)$/.exec(raw);
@@ -123,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var target = parseInt(match[1], 10);
     var duration = 900;
     var stepMs = 16;
-    numEl.textContent = '0'.repeat(pad) + suffix;
+    numEl.textContent = '0'.repeat(pad) + suffix; // the fact is still hidden, so this never flashes
     setTimeout(function () {
       var elapsed = 0;
       var timer = setInterval(function () {
@@ -136,93 +160,60 @@ document.addEventListener('DOMContentLoaded', function () {
     }, delaySeconds * 1000);
   }
 
-  function animateFacts(facts, startDelay) {
-    facts.forEach(function (fact, i) {
-      var delay = startDelay + i * 0.08;
-      animate(fact, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, delay: delay, ease: 'easeOut' });
-      var numEl = fact.querySelector('.fact-num');
-      if (numEl) animateFactNumber(numEl, delay);
-    });
-  }
-
   // ---------- On-load entrances for whichever hero this page has ----------
   var heroInner = Array.from(document.querySelectorAll('.hero-title, .hero-sub, .hero-actions'));
-  if (heroInner.length) {
-    animate(heroInner, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: stagger(0.08), ease: 'easeOut' });
-  }
   var heroPhoto = document.querySelector('.hero-photo');
-  if (heroPhoto) {
-    animate(heroPhoto, { opacity: [0, 1] }, { duration: 0.8, delay: 0.2, ease: 'easeOut' });
-  }
-  animateFacts(document.querySelectorAll('.hero-fact'), heroInner.length * 0.08);
-
+  var facts = Array.from(document.querySelectorAll('.hero-fact'));
   var detailInner = Array.from(document.querySelectorAll('.detail-eyebrow, .detail-title'));
-  if (detailInner.length) {
-    animate(detailInner, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, delay: stagger(0.08), ease: 'easeOut' });
-  }
-
   var pageTitle = document.querySelector('.page-title');
-  if (pageTitle) {
-    animate(pageTitle, { opacity: [0, 1], y: [18, 0] }, { duration: 0.5, ease: 'easeOut' });
-  }
+  var factStart = heroInner.length * 0.08;
+  facts.forEach(function (fact, i) {
+    var numEl = fact.querySelector('.fact-num');
+    if (numEl) animateFactNumber(numEl, factStart + i * 0.08);
+  });
+  // two frames so the hidden state is painted before the transition starts
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      heroInner.forEach(function (el, i) { show(el, i * 0.08); });
+      show(heroPhoto, 0.2);
+      facts.forEach(function (fact, i) { show(fact, factStart + i * 0.08); });
+      detailInner.forEach(function (el, i) { show(el, i * 0.08); });
+      show(pageTitle, 0);
+    });
+  });
 
   // ---------- Scroll-triggered reveals below the fold ----------
-  // Plain IntersectionObserver drives the trigger; Motion's animate() does the tween.
-  function revealOnce(el, threshold, run) {
-    if (!el) return;
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            run();
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: threshold }
-    );
-    observer.observe(el);
-  }
-
   document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .film-video, .network-grid, .fleet-stats').forEach(function (el) {
-    revealOnce(el, 0.2, function () {
-      animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.5, ease: 'easeOut' });
-    });
+    whenVisible(el, function () { show(el, 0); });
   });
 
   // Warehouse network map: lines draw in first, then each marker pops in in sequence.
   var corridorMap = document.querySelector('.corridor-map');
   if (corridorMap) {
-    revealOnce(corridorMap, 0.2, function () {
-      var lines = corridorMap.querySelectorAll('.corridor-line path');
-      var markers = corridorMap.querySelectorAll('.corridor-marker');
-      animate(Array.from(lines), { opacity: [0, 1] }, { duration: 0.5, delay: stagger(0.05), ease: 'easeOut' });
-      setTimeout(function () {
-        animate(Array.from(markers), { opacity: [0, 1] }, { duration: 0.35, delay: stagger(0.06), ease: 'easeOut' });
-      }, 250);
-    });
+    corridorMap.querySelectorAll('.corridor-line path').forEach(function (path, i) { path.style.setProperty('--k', i); });
+    corridorMap.querySelectorAll('.corridor-marker').forEach(function (marker, i) { marker.style.setProperty('--k', i); });
+    whenVisible(corridorMap, function () { corridorMap.classList.add('is-in'); });
   }
 
   // Business rows: each fades in from the left as it individually scrolls into view.
   document.querySelectorAll('.biz-row').forEach(function (row) {
-    revealOnce(row, 0.3, function () {
-      animate(row, { opacity: [0, 1], x: [-24, 0] }, { duration: 0.45, ease: 'easeOut' });
-    });
+    whenVisible(row, function () { show(row, 0); });
   });
 
+  // Timeline: the text of each milestone fades up; the dots stay on the rail so they never slide out of line.
   var timelineGrid = document.querySelector('.timeline-grid');
-  var timelineItems = document.querySelectorAll('.timeline-item');
-  if (timelineGrid && timelineItems.length) {
-    revealOnce(timelineGrid, 0.2, function () {
-      animate(Array.from(timelineItems), { opacity: [0, 1], y: [20, 0] }, { duration: 0.45, delay: stagger(0.08), ease: 'easeOut' });
+  if (timelineGrid) {
+    whenVisible(timelineGrid, function () {
+      timelineGrid.querySelectorAll('.timeline-item').forEach(function (item, i) {
+        Array.from(item.children).forEach(function (child) { show(child, i * 0.08); });
+      });
     });
   }
 
   var detailServices = document.querySelector('.detail-services');
-  var serviceBlocks = document.querySelectorAll('.service-block');
-  if (detailServices && serviceBlocks.length) {
-    revealOnce(detailServices, 0.2, function () {
-      animate(Array.from(serviceBlocks), { opacity: [0, 1], y: [20, 0] }, { duration: 0.45, delay: stagger(0.1), ease: 'easeOut' });
+  if (detailServices) {
+    whenVisible(detailServices, function () {
+      detailServices.querySelectorAll('.service-block').forEach(function (block, i) { show(block, i * 0.1); });
     });
   }
 });

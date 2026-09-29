@@ -13,6 +13,8 @@
 }
 
 *{box-sizing:border-box}
+a,button{-webkit-tap-highlight-color:transparent}
+section[id]{scroll-margin-top:74px}
 html{scroll-behavior:smooth}
 body{
   margin:0;
@@ -368,7 +370,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .network{background:var(--paper);padding:80px 44px 96px;border-bottom:1px solid rgba(14,17,22,.12)}
 .network-intro{margin:0 0 32px;max-width:640px;font:400 17px/1.6 var(--font-display);color:rgba(14,17,22,.72)}
 .network-feature{margin-bottom:68px;border:1px solid rgba(14,17,22,.14)}
-.network-feature img{display:block;width:100%;height:auto;max-height:480px;object-fit:cover}
+.network-feature img{display:block;width:100%;height:auto;aspect-ratio:4/3;max-height:480px;object-fit:cover}
 .network-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .network-card{background:#fff;border:1px solid rgba(14,17,22,.14);overflow:hidden}
 .network-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
@@ -457,7 +459,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .timeline-grid.is-in .timeline-item::before{background:var(--blue-accent);border-color:var(--blue-accent);transition-delay:calc(var(--i) * var(--tl-dur) * .25)}
 .timeline-item--today::before{width:18px;height:18px;top:-53px;left:-2px}
 .timeline-item--today .timeline-year{color:#fff}
-.timeline-grid.is-in .timeline-item--today::before{animation:tlpulse 2.2s ease-out calc(var(--tl-dur) * .8 + .4s) infinite}
+.timeline-grid.is-in .timeline-item--today::before{animation:tlpulse 2.2s ease-out calc(var(--tl-dur) * .8 + .4s) 5}
 .timeline-item--today::after{
   content:"";position:absolute;pointer-events:none;
   left:9px;top:-114px;width:calc(100% - 9px);height:140px;
@@ -516,6 +518,29 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .detail-layout{display:grid;grid-template-columns:minmax(0,1fr) min(46%,640px);gap:72px;align-items:start;max-width:1440px}
 .detail-layout .service-block .service-text{grid-template-columns:1fr;gap:14px}
 .detail-layout .frame img{aspect-ratio:3/2}
+
+/* ---------- Entrance and scroll reveals ----------
+   Targets start hidden (only when scripting is on) and script.js adds .is-in when they should appear,
+   so nothing flashes visible first. If the script never runs, everything appears after 4 s. */
+.js :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact){opacity:0;transform:translateY(18px)}
+.js .hero-photo{opacity:0}
+.js :is(.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats){opacity:0;transform:translateY(24px)}
+.js .biz-row{opacity:0;transform:translateX(-24px)}
+.js .service-block{opacity:0;transform:translateY(20px)}
+.js .timeline-item > *{opacity:0;transform:translateY(20px)}
+.js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:0}
+.js .is-in{opacity:1;transform:none;transition:opacity .5s ease-out var(--d,0s),transform .5s ease-out var(--d,0s)}
+.js .hero-photo.is-in{transition-duration:.8s,.8s}
+.js .biz-row.is-in{transition:opacity .45s ease-out var(--d,0s),transform .45s ease-out var(--d,0s),background .18s}
+.js .corridor-map.is-in{opacity:1;transform:none;transition:none}
+.js .corridor-map.is-in .corridor-line path{transition:opacity .5s ease-out calc(var(--k,0) * .05s)}
+.js .corridor-map.is-in .corridor-marker{transition:opacity .35s ease-out calc(.25s + var(--k,0) * .06s)}
+html.js:not(.js-ready) :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
+@keyframes rvfallback{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .js :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
+  .js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:1}
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1200px){
