@@ -113,7 +113,15 @@ img{max-width:100%;display:block}
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more):hover:not(:disabled){color:var(--btn-bg)}
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more):hover:not(:disabled)::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more):hover:not(:disabled)::before{inset:-3px}
+  /* a business row is one big link: hovering anywhere on it lights up its MORE button */
+  .biz-row:hover .biz-more{color:var(--btn-bg)}
+  .biz-row:hover .biz-more::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+  .biz-row:hover .biz-more::before{inset:-3px}
 }
+.biz-row:focus-visible .biz-more{color:var(--btn-bg)}
+.biz-row:focus-visible .biz-more::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+.biz-row:focus-visible .biz-more::before{inset:-3px}
+.biz-row:active .biz-more::before{inset:3px;transition-duration:.12s}
 :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more):active:not(:disabled)::before{inset:3px;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more),
@@ -183,6 +191,8 @@ img{max-width:100%;display:block}
 }
 .business .biz-row:last-child{border-bottom:1px solid rgba(14,17,22,.16)}
 .biz-row:hover{background:rgba(11,74,158,.05)}
+a.biz-row{color:inherit;text-decoration:none;cursor:pointer}
+a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .biz-num{font:500 11px var(--font-mono);letter-spacing:.12em;color:var(--blue);padding-top:7px}
 .biz-photo{width:210px;height:118px;background:var(--placeholder);border:1px dashed rgba(14,17,22,.3);display:flex;align-items:center;justify-content:center;text-align:center;margin-top:14px;overflow:hidden}
 .biz-photo span{font:500 9.5px/1.6 var(--font-mono);letter-spacing:.1em;color:rgba(14,17,22,.55)}
