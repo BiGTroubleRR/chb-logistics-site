@@ -333,6 +333,11 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
   .corridor-map:has(.country-hu:hover,.corridor-marker[data-country="hu"]:hover) .flag-hu{opacity:.5}
 }
 @media (prefers-reduced-motion:reduce){.flag{transition:none}}
+/* touch screens: tap a country (or one of its warehouses) to switch its flag on, tap again to switch it off */
+.corridor-map.show-cz .flag-cz,
+.corridor-map.show-sk .flag-sk,
+.corridor-map.show-hu .flag-hu{opacity:.5}
+@media (hover:none){.corridor-country path,.corridor-marker{cursor:pointer}}
 .corridor-marker circle{transition:r .15s ease;fill:var(--blue)}
 .corridor-marker.is-hq circle{fill:var(--ink)}
 .corridor-marker:hover circle{r:7}

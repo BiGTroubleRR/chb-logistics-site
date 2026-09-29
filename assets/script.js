@@ -106,6 +106,22 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Warehouse map on touch screens (no hover): tap a country or one of its warehouses to switch its flag on,
+  // tap again to switch it off. Each country is its own switch. Desktop keeps the hover behaviour.
+  var flagMap = document.querySelector('.corridor-map');
+  if (flagMap && window.matchMedia('(hover: none)').matches) {
+    flagMap.addEventListener('click', function (e) {
+      var node = e.target.closest ? e.target.closest('[data-country], .country-cz, .country-sk, .country-hu') : null;
+      if (!node) return;
+      var code = node.getAttribute('data-country');
+      if (!code) {
+        var m = /country-(cz|sk|hu)/.exec(node.getAttribute('class') || '');
+        code = m && m[1];
+      }
+      if (code) flagMap.classList.toggle('show-' + code);
+    });
+  }
+
   // Everything below only adds the entrance/scroll animations; the CSS keeps those targets hidden
   // until .is-in is added, so nothing flashes visible first (and nothing depends on an external library).
   document.documentElement.classList.add('js-ready');
