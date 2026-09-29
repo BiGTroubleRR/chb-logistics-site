@@ -538,6 +538,12 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .frame::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:22px -18px -22px 18px;background:url("film-hatch.svg") 0 0/100% 100% no-repeat}
 .frame--flip::before{transform:scaleX(-1);inset:22px 18px -22px -18px}
 .frame::after{content:"";position:absolute;inset:-10px;pointer-events:none;background-image:linear-gradient(to right,var(--blue) 26px,transparent 26px,transparent calc(100% - 26px),var(--blue) calc(100% - 26px)),linear-gradient(to right,var(--blue) 26px,transparent 26px,transparent calc(100% - 26px),var(--blue) calc(100% - 26px)),linear-gradient(to bottom,var(--blue) 26px,transparent 26px,transparent calc(100% - 26px),var(--blue) calc(100% - 26px)),linear-gradient(to bottom,var(--blue) 26px,transparent 26px,transparent calc(100% - 26px),var(--blue) calc(100% - 26px));background-size:100% 2px,100% 2px,2px 100%,2px 100%;background-position:0 0,0 100%,0 0,100% 0;background-repeat:no-repeat}
+/* Hover: the framed photo eases up in size (the Motion hover(scale) idea, done in CSS so no library is needed) */
+.frame{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  .frame:hover{transform:scale(1.04);z-index:2}
+}
+@media (prefers-reduced-motion:reduce){.frame{transition:none}.frame:hover{transform:none}}
 /* two photos side by side */
 .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:1440px;margin-top:64px}
 .photo-pair .frame img{aspect-ratio:16/10}
