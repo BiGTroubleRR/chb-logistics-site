@@ -434,11 +434,22 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .photo-block:has(img){border-style:solid;border-color:rgba(14,17,22,.14)}
 
 .timeline{background:var(--ink);padding:88px 44px}
-.timeline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.timeline-item{padding:30px 30px 0 0;border-top:2px solid rgba(255,255,255,.2);border-left:1px solid rgba(255,255,255,.14)}
-.timeline-item:first-child{border-left:0;border-top-color:var(--blue-accent)}
+.timeline-grid{--tl-dur:2.6s;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-top:56px}
+/* the progress track: a grey rail and a purple fill that runs from the first milestone up to today */
+.timeline-grid::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(255,255,255,.16)}
+.timeline-grid::after{content:"";position:absolute;left:0;top:12px;height:2px;width:0;background:linear-gradient(90deg,var(--blue-accent),#cdc3ff);transition:width var(--tl-dur) cubic-bezier(.45,.05,.25,1)}
+.timeline-grid.is-in::after{width:100%}
+.timeline-item{position:relative;padding:0 18px 0 0}
+.timeline-item::before{content:"";position:absolute;left:0;top:-51px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.35);transition:background-color .3s ease,border-color .3s ease}
+.timeline-item:nth-child(1){--i:0}.timeline-item:nth-child(2){--i:1}.timeline-item:nth-child(3){--i:2}.timeline-item:nth-child(4){--i:3}.timeline-item:nth-child(5){--i:4}
+.timeline-grid.is-in .timeline-item::before{background:var(--blue-accent);border-color:var(--blue-accent);transition-delay:calc(var(--i) * var(--tl-dur) * .2)}
+.timeline-item--today::before{width:18px;height:18px;top:-53px;left:-2px}
+.timeline-item--today .timeline-year{color:#fff}
+.timeline-grid.is-in .timeline-item--today::before{animation:tlpulse 2.2s ease-out calc(var(--tl-dur) * .8 + .4s) infinite}
+@keyframes tlpulse{0%{box-shadow:0 0 0 0 rgba(127,106,206,.6)}100%{box-shadow:0 0 0 16px rgba(127,106,206,0)}}
+@media (prefers-reduced-motion:reduce){.timeline-grid::after,.timeline-item::before{transition:none}.timeline-grid.is-in .timeline-item--today::before{animation:none}}
 .timeline-year{font:700 13px var(--font-mono);letter-spacing:.14em;color:var(--blue-accent);margin-bottom:20px}
-.timeline-item h3{margin:0 0 12px;font:600 26px/1.1 var(--font-display);letter-spacing:-.025em;color:#fff}
+.timeline-item h3{margin:0 0 12px;font:600 clamp(20px,1.85vw,26px)/1.1 var(--font-display);letter-spacing:-.025em;color:#fff;overflow-wrap:break-word}
 .timeline-item p{margin:0;font:400 15px/1.6 var(--font-display);color:rgba(255,255,255,.66)}
 
 .cta-band{background:var(--blue);padding:60px 44px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
@@ -524,8 +535,15 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
   .network-feature img{max-height:none}
   .overview-grid{grid-template-columns:1fr;gap:40px}
   .photo-block{height:300px}
-  .timeline-grid{grid-template-columns:1fr 1fr;gap:24px}
-  .timeline-item{border-left:0;padding-right:0}
+  .timeline-grid{grid-template-columns:1fr;padding:0 0 0 40px}
+  .timeline-grid::before{left:11px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .timeline-grid::after{left:11px;top:6px;width:2px;height:0;transition:height var(--tl-dur) cubic-bezier(.45,.05,.25,1)}
+  .timeline-grid.is-in::after{width:2px;height:calc(100% - 12px)}
+  .timeline-item{padding:0 0 34px 0}
+  .timeline-item:last-child{padding-bottom:0}
+  .timeline-item::before{left:-35px;top:3px}
+  .timeline-item--today::before{left:-37px;top:2px}
+  .timeline-grid.is-in .timeline-item::before{transition-delay:calc(var(--i) * var(--tl-dur) * .25)}
   .footer-top{flex-direction:column;gap:30px}
   .footer-cols{gap:40px}
   .form-row{grid-template-columns:1fr}
@@ -544,4 +562,3 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
   .nav-mobile .sub-list a{color:rgba(14,17,22,.65);font-size:14px;padding:12px 4px}
   .nav-mobile-foot{display:flex;gap:12px;padding:20px 4px}
 }
-@media (max-width:600px){.timeline-grid{grid-template-columns:1fr}}

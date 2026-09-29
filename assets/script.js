@@ -10,6 +10,24 @@ document.addEventListener('DOMContentLoaded', function () {
     el.textContent = years + (el.getAttribute('data-unit') || '');
   });
 
+  // Timeline: the last milestone always shows the current year.
+  document.querySelectorAll('[data-current-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Timeline progress: the track fills up to today once the timeline is on screen.
+  var timelineTrack = document.querySelector('.timeline-grid');
+  if (timelineTrack) {
+    if (!('IntersectionObserver' in window)) {
+      timelineTrack.classList.add('is-in');
+    } else {
+      var trackObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { timelineTrack.classList.add('is-in'); trackObserver.disconnect(); }
+        });
+      }, { threshold: 0.35 });
+      trackObserver.observe(timelineTrack);
+    }
+  }
+
   // Drone films: muted, looping, started when scrolled into view and paused when scrolled away.
   var films = document.querySelectorAll('.film-video');
   if (films.length) {
