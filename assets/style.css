@@ -434,15 +434,16 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .photo-block:has(img){border-style:solid;border-color:rgba(14,17,22,.14)}
 
 .timeline{background:var(--ink);padding:88px 44px}
-.timeline-grid{--tl-dur:2.6s;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-top:56px}
+.timeline-grid{--tl-dur:2.6s;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:56px}
 /* the progress track: a grey rail and a purple fill that runs from the first milestone up to today */
 .timeline-grid::before{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(255,255,255,.16)}
 .timeline-grid::after{content:"";position:absolute;left:0;top:12px;height:2px;width:0;background:linear-gradient(90deg,var(--blue-accent),#cdc3ff);transition:width var(--tl-dur) cubic-bezier(.45,.05,.25,1)}
 .timeline-grid.is-in::after{width:100%}
 .timeline-item{position:relative;padding:0 18px 0 0}
 .timeline-item::before{content:"";position:absolute;left:0;top:-51px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.35);transition:background-color .3s ease,border-color .3s ease}
-.timeline-item:nth-child(1){--i:0}.timeline-item:nth-child(2){--i:1}.timeline-item:nth-child(3){--i:2}.timeline-item:nth-child(4){--i:3}.timeline-item:nth-child(5){--i:4}
-.timeline-grid.is-in .timeline-item::before{background:var(--blue-accent);border-color:var(--blue-accent);transition-delay:calc(var(--i) * var(--tl-dur) * .2)}
+.timeline-item:nth-child(1){--i:0}.timeline-item:nth-child(2){--i:1}.timeline-item:nth-child(3){--i:2}.timeline-item:nth-child(4){--i:3}
+.timeline-item p + h3{margin-top:22px}
+.timeline-grid.is-in .timeline-item::before{background:var(--blue-accent);border-color:var(--blue-accent);transition-delay:calc(var(--i) * var(--tl-dur) * .25)}
 .timeline-item--today::before{width:18px;height:18px;top:-53px;left:-2px}
 .timeline-item--today .timeline-year{color:#fff}
 .timeline-grid.is-in .timeline-item--today::before{animation:tlpulse 2.2s ease-out calc(var(--tl-dur) * .8 + .4s) infinite}
@@ -543,7 +544,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
   .timeline-item:last-child{padding-bottom:0}
   .timeline-item::before{left:-35px;top:3px}
   .timeline-item--today::before{left:-37px;top:2px}
-  .timeline-grid.is-in .timeline-item::before{transition-delay:calc(var(--i) * var(--tl-dur) * .25)}
+  .timeline-grid.is-in .timeline-item::before{transition-delay:calc(var(--i) * var(--tl-dur) * .33)}
   .footer-top{flex-direction:column;gap:30px}
   .footer-cols{gap:40px}
   .form-row{grid-template-columns:1fr}
