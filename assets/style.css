@@ -430,6 +430,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .photo-block{background:var(--placeholder);border:1px dashed rgba(14,17,22,.3);height:560px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .photo-block span{font:500 11px/1.7 var(--font-mono);letter-spacing:.12em;color:rgba(14,17,22,.55)}
 .photo-block img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-block--trucks img{object-position:80% center}
 .photo-block:has(img){border-style:solid;border-color:rgba(14,17,22,.14)}
 
 .timeline{background:var(--ink);padding:88px 44px}
