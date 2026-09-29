@@ -4,5 +4,24 @@
   "version": "1.0.0",
   "engines": {
     "node": ">=18"
+  },
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BiGTroubleRR/chb-logistics-site.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BiGTroubleRR/chb-logistics-site/issues"
+  },
+  "homepage": "https://github.com/BiGTroubleRR/chb-logistics-site#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }
