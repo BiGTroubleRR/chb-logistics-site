@@ -1,6 +1,15 @@
 import { animate, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
 
 document.addEventListener('DOMContentLoaded', function () {
+  // "X years on the market": derived from the founding month so it keeps itself current.
+  document.querySelectorAll('[data-founded]').forEach(function (el) {
+    var parts = el.getAttribute('data-founded').split('-');
+    var now = new Date();
+    var years = now.getFullYear() - parseInt(parts[0], 10);
+    if (now.getMonth() + 1 < parseInt(parts[1] || '1', 10)) years--;
+    el.textContent = years + (el.getAttribute('data-unit') || '');
+  });
+
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.querySelector('.nav-mobile');
   if (toggle && mobileNav) {
