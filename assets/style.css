@@ -60,10 +60,39 @@ img{max-width:100%;display:block}
   transition-delay:0s;
 }
 .nav-dropdown a{
+  --btn-fg:var(--blue);--btn-bg:#fff;
+  position:relative;isolation:isolate;
   display:block;padding:11px 14px;font:500 13.5px var(--font-display);
-  color:var(--ink);text-decoration:none;border-radius:2px;
+  color:var(--ink);text-decoration:none;border-radius:0;
+  transition:color .2s ease .15s;
 }
-.nav-dropdown a:hover{background:rgba(14,17,22,.05);color:var(--blue)}
+/* same hover animation as the buttons: diagonal fill, label flip, corner brackets */
+.nav-dropdown a::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--btn-fg);
+  clip-path:polygon(-1% 0%,-1% 0%,-100% 100%,-1% 100%);
+  transition:clip-path .4s cubic-bezier(.25,0,0,1);
+}
+.nav-dropdown a::before{
+  content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;opacity:0;
+  background-image:linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px));
+  background-size:100% 1px,100% 1px,1px 100%,1px 100%;
+  background-position:0 0,0 100%,0 0,100% 0;
+  background-repeat:no-repeat;
+  transition:inset .25s cubic-bezier(.25,0,0,1),opacity .2s ease;
+}
+.nav-dropdown a:focus-visible{outline:none;color:var(--btn-bg)}
+.nav-dropdown a:focus-visible::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+.nav-dropdown a:focus-visible::before{inset:-2px;opacity:1}
+@media (hover:hover){
+  .nav-dropdown a:hover{color:var(--btn-bg)}
+  .nav-dropdown a:hover::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+  .nav-dropdown a:hover::before{inset:-2px;opacity:1}
+}
+.nav-dropdown a:active::before{inset:3px;opacity:1;transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){
+  .nav-dropdown a,.nav-dropdown a::before,.nav-dropdown a::after{transition:none}
+}
 
 .lang-switch{font:500 10px var(--font-mono);letter-spacing:.12em;color:rgba(14,17,22,.45);text-decoration:none;display:flex;gap:6px}
 .lang-switch b{color:var(--ink);font-weight:600}
