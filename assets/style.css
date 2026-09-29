@@ -372,6 +372,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .detail-services{display:flex;flex-direction:column;gap:0;max-width:1440px}
 .service-block{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:56px;align-items:center;padding:56px 0;border-top:1px solid rgba(14,17,22,.16)}
 .service-block:last-child{border-bottom:1px solid rgba(14,17,22,.16)}
+.service-text[id]{scroll-margin-top:150px}
 .service-block:nth-child(even){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .service-block:nth-child(even) .service-photo{order:2}
 .service-block h2{margin:0 0 14px;font:600 32px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--blue)}
