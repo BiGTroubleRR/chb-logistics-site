@@ -10,6 +10,28 @@ document.addEventListener('DOMContentLoaded', function () {
     el.textContent = years + (el.getAttribute('data-unit') || '');
   });
 
+  // Drone films: muted, looping, started when scrolled into view and paused when scrolled away.
+  var films = document.querySelectorAll('.film-video');
+  if (films.length) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      // No autoplay for people who asked for less motion: keep the poster and offer controls.
+      films.forEach(function (video) { video.setAttribute('controls', ''); });
+    } else {
+      var filmObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var video = entry.target;
+          if (entry.isIntersecting) {
+            var started = video.play();
+            if (started && started.catch) started.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.35 });
+      films.forEach(function (video) { filmObserver.observe(video); });
+    }
+  }
+
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.querySelector('.nav-mobile');
   if (toggle && mobileNav) {
@@ -144,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
     observer.observe(el);
   }
 
-  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .watch-grid, .network-grid, .fleet-stats').forEach(function (el) {
+  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .film-video, .network-grid, .fleet-stats').forEach(function (el) {
     revealOnce(el, 0.2, function () {
       animate(el, { opacity: [0, 1], y: [24, 0] }, { duration: 0.5, ease: 'easeOut' });
     });
