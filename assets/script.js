@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', function () {
         pos--;
         typed.textContent = q.slice(0, pos);
         if (pos === 0) { deleting = false; index = (index + 1) % questions.length; timer = setTimeout(step, 350); return; }
-        timer = setTimeout(step, 20);
+        timer = setTimeout(step, 10);
       }
     }
     function run() {
