@@ -63,46 +63,34 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Contact form: instead of posting to a server, open the visitor's mail program with the message
+  // already written and addressed to the company, so they only have to press Send.
   var form = document.querySelector('.contact-form');
   if (form) {
+    var MAIL_TO = 'info@chb-prague.com';
+    var mailText = {
+      cs: { subject: 'Zpráva z webu CHB Logistics', name: 'Jméno', email: 'E-mail', message: 'Zpráva' },
+      en: { subject: 'Message from the CHB Logistics website', name: 'Name', email: 'Email', message: 'Message' }
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var note = form.querySelector('.form-note');
-      var button = form.querySelector('.btn-submit');
-      var originalLabel = button.textContent;
-
-      button.disabled = true;
-      button.textContent = button.getAttribute('data-sending') || originalLabel;
+      var data = Object.fromEntries(new FormData(form).entries());
       if (note) note.classList.remove('is-success', 'is-error');
 
-      var data = Object.fromEntries(new FormData(form).entries());
+      if (!data.company) { // hidden spam-trap field stays empty for real visitors; bots get no email opened
+        var t = mailText[data.lang] || mailText.cs;
+        var fullName = (data.fname + ' ' + data.lname).trim();
+        var body = t.name + ': ' + fullName + '\n' + t.email + ': ' + data.email + '\n\n' + t.message + ':\n' + data.message;
+        window.location.href = 'mailto:' + MAIL_TO +
+          '?subject=' + encodeURIComponent(t.subject + ' – ' + fullName) +
+          '&body=' + encodeURIComponent(body);
+      }
 
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error('request_failed');
-          return res.json();
-        })
-        .then(function () {
-          if (note) {
-            note.textContent = note.getAttribute('data-success');
-            note.classList.add('is-success');
-          }
-          form.reset();
-        })
-        .catch(function () {
-          if (note) {
-            note.textContent = note.getAttribute('data-error');
-            note.classList.add('is-error');
-          }
-        })
-        .finally(function () {
-          button.disabled = false;
-          button.textContent = originalLabel;
-        });
+      if (note) {
+        note.textContent = note.getAttribute('data-success');
+        note.classList.add('is-success');
+      }
     });
   }
 
