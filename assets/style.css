@@ -93,6 +93,7 @@ img{max-width:100%;display:block}
 }
 .nav-dropdown a:active::before{inset:3px;opacity:1;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
+  .js .film::before{opacity:1}
   .nav-dropdown a,.nav-dropdown a::before,.nav-dropdown a::after{transition:none}
 }
 
@@ -134,6 +135,7 @@ img{max-width:100%;display:block}
 }
 .lang-switch:active::before{inset:3px;opacity:1;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
+  .js .film::before{opacity:1}
   .lang-switch,.lang-switch b,.lang-switch span,.lang-switch::before,.lang-switch::after{transition:none}
 }
 
@@ -192,6 +194,7 @@ img{max-width:100%;display:block}
 .biz-row:active .biz-more::before{inset:3px;transition-duration:.12s}
 :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more):active:not(:disabled)::before{inset:3px;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
+  .js .film::before{opacity:1}
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more),
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more)::before,
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more)::after{transition:none}
@@ -267,6 +270,7 @@ img{max-width:100%;display:block}
 }
 .ticker-link:active::before{inset:3px;opacity:1;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
+  .js .film::before{opacity:1}
   .ticker-link,.ticker-link::before,.ticker-link::after{transition:none}
 }
 
@@ -529,14 +533,21 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .js .timeline-item > *{opacity:0;transform:translateY(20px)}
 .js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:0}
 .js .is-in{opacity:1;transform:none;transition:opacity .5s ease-out var(--d,0s),transform .5s ease-out var(--d,0s)}
+/* the blue film background fades in together with its video (opacity only: the mirrored one keeps its scaleX) */
+.js .film::before{opacity:0}
+.js .film.is-in{transition:none}
+.js .film.is-in::before{opacity:1;transition:opacity .5s ease-out var(--d,0s)}
 .js .hero-photo.is-in{transition-duration:.8s,.8s}
 .js .biz-row.is-in{transition:opacity .45s ease-out var(--d,0s),transform .45s ease-out var(--d,0s),background .18s}
 .js .corridor-map.is-in{opacity:1;transform:none;transition:none}
 .js .corridor-map.is-in .corridor-line path{transition:opacity .5s ease-out calc(var(--k,0) * .05s)}
 .js .corridor-map.is-in .corridor-marker{transition:opacity .35s ease-out calc(.25s + var(--k,0) * .06s)}
+html.js:not(.js-ready) .film::before{animation:rvfade .01s 4s forwards}
 html.js:not(.js-ready) :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
 @keyframes rvfallback{to{opacity:1;transform:none}}
+@keyframes rvfade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
+  .js .film::before{opacity:1}
   .js :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
   .js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:1}
 }

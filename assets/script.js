@@ -199,8 +199,16 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ---------- Scroll-triggered reveals below the fold ----------
-  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .film-video, .network-grid, .fleet-stats').forEach(function (el) {
+  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .network-grid, .fleet-stats').forEach(function (el) {
     whenVisible(el, function () { show(el, 0); });
+  });
+
+  // Drone films: the blue background and the video share one trigger, so they fade in together.
+  document.querySelectorAll('.film').forEach(function (film) {
+    whenVisible(film, function () {
+      show(film, 0);
+      show(film.querySelector('.film-video'), 0);
+    });
   });
 
   // Warehouse network map: lines draw in first, then each marker pops in in sequence.
