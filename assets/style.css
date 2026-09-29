@@ -451,32 +451,38 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .detail-eyebrow{font:500 10px var(--font-mono);letter-spacing:.2em;color:var(--blue);margin-bottom:20px}
 .detail-title{margin:0;font:600 clamp(40px,7vw,84px)/.95 var(--font-display);letter-spacing:-.04em;color:var(--ink)}
 
-.detail-body{background:var(--paper);padding:80px 44px}
-.detail-services{display:flex;flex-direction:column;gap:0;max-width:1440px}
-.service-block{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:56px;align-items:center;padding:56px 0;border-top:1px solid rgba(14,17,22,.16)}
-.service-block:last-child{border-bottom:1px solid rgba(14,17,22,.16)}
+.detail-body{background:var(--paper);padding:72px 44px 88px;overflow-x:clip}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:72px;align-items:start;max-width:1440px}
+.detail-services{display:flex;flex-direction:column}
+.service-block{padding:34px 0;border-top:1px solid rgba(14,17,22,.16)}
+.service-block:first-child{padding-top:0;border-top:0}
 .service-text[id]{scroll-margin-top:150px}
-.service-block:nth-child(even){grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-.service-block:nth-child(even) .service-photo{order:2}
 .service-block h2{margin:0 0 14px;font:600 32px/1.1 var(--font-display);letter-spacing:-.025em;color:var(--blue)}
 .service-block p{margin:0;font:400 17px/1.6 var(--font-display);color:rgba(14,17,22,.72);max-width:680px}
-.service-photo,.service-shot{margin:0;overflow:hidden;background:var(--placeholder);border:1px solid rgba(14,17,22,.14)}
-.service-photo{aspect-ratio:3/2}
-.service-photo img,.service-shot img{display:block;width:100%;height:100%;object-fit:cover}
-/* keeps the truck, drops the orange camera date stamp along the bottom edge */
-.service-photo--truck img{object-position:center 45%}
-.service-photo--fleet img{object-position:center 57%}
-
-/* Lead photo spans the full width, text sits below in two columns */
-.service-block.service-block--feature{grid-template-columns:1fr;gap:40px}
-.service-block--feature .service-photo{order:0}
-.service-block--feature .service-photo{aspect-ratio:16/9}
-.service-block--feature .service-text{display:grid;grid-template-columns:2fr 3fr;gap:56px;align-items:start}
-.service-block--feature h2{margin:0}
 .service-copy p + p{margin-top:14px}
 
-.service-gallery{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1440px;margin-top:56px}
-.service-shot{aspect-ratio:4/3}
+/* ---------- Photo cluster: overlapping framed photos over the blue hatch gradient ---------- */
+.cluster{position:sticky;top:112px;isolation:isolate;aspect-ratio:5/4;width:100%}
+.cluster::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  inset:14% -7% -9% 20%;
+  background:url("film-hatch.svg") 0 0/100% 100% no-repeat;
+}
+.cluster--flip::before{transform:scaleX(-1)}
+.cluster-photo{position:absolute;margin:0;padding:6px;background:#fff;box-shadow:0 12px 32px rgba(14,17,22,.2)}
+.cluster-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.cluster-photo--a{left:0;top:0;width:74%;aspect-ratio:4/3;z-index:1}
+.cluster-photo--b{right:0;top:41%;width:57%;aspect-ratio:4/3;z-index:2}
+.cluster-photo--c{left:3%;bottom:0;width:36%;aspect-ratio:1/1;z-index:3}
+.cluster-photo--c img{object-position:left top}
+/* CHB blue corner brackets on the outer corners of the back and front photos */
+.cluster-photo--a::after,.cluster-photo--b::after{content:"";position:absolute;width:30px;height:30px;pointer-events:none;border:0 solid var(--blue)}
+.cluster-photo--a::after{left:-11px;top:-11px;border-width:2px 0 0 2px}
+.cluster-photo--b::after{right:-11px;bottom:-11px;border-width:0 2px 2px 0}
+/* a page with a single photo */
+.cluster--single{aspect-ratio:auto;padding:0 0 8% 0}
+.cluster--single .cluster-photo{position:relative;width:86%;aspect-ratio:3/2}
+.cluster--single::before{inset:16% -7% 0 22%}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1200px){
@@ -489,12 +495,11 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
   .hero{padding:44px 20px 0}
   .hero-photo{display:none}
   .detail-hero{padding:44px 20px}
-  .service-block,.service-block:nth-child(even){grid-template-columns:1fr;gap:24px;padding:32px 0}
-  .service-block:nth-child(even) .service-photo{order:0}
-  .service-photo,.service-block--feature .service-photo{aspect-ratio:4/3}
-  .service-block--feature .service-text{grid-template-columns:1fr;gap:14px}
-  .service-block--feature h2{margin:0 0 14px}
-  .service-gallery{grid-template-columns:1fr;gap:24px;margin-top:32px}
+  .detail-body{padding-top:44px;padding-bottom:56px}
+  .detail-layout{grid-template-columns:1fr;gap:44px}
+  .cluster{position:relative;top:auto;order:-1;max-width:520px}
+  .cluster::before{inset:14% -4% -7% 20%}
+  .service-block{padding:26px 0}
   .mission,.business,.contact,.corridor,.fleet,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
   .mission-grid{grid-template-columns:1fr;gap:16px}
   .biz-row{grid-template-columns:1fr;gap:14px}
