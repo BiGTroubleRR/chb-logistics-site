@@ -33,6 +33,14 @@ img{max-width:100%;display:block}
   height:74px;padding:0 44px;
   background:var(--paper);border-bottom:1px solid rgba(14,17,22,.14);
 }
+/* Scroll progress: thin bar on the header's bottom edge that fills as the page is scrolled */
+.scroll-progress{
+  position:absolute;left:0;right:0;bottom:-1px;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,var(--blue-accent),var(--blue));
+  transform:scaleX(0);transform-origin:left center;will-change:transform;
+  transition:transform .08s linear;
+}
+@media (prefers-reduced-motion:reduce){.scroll-progress{transition:none}}
 .logo{display:inline-flex;align-items:center;text-decoration:none;line-height:0}
 .logo img{display:block;height:34px;width:auto}
 

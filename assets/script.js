@@ -110,6 +110,31 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Scroll progress bar on the bottom edge of the header (0 at the top of the page, 1 at the bottom).
+  var siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    var progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    siteHeader.appendChild(progressBar);
+
+    var progressQueued = false;
+    var updateProgress = function () {
+      progressQueued = false;
+      var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      var p = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      progressBar.style.transform = 'scaleX(' + p + ')';
+    };
+    var queueProgress = function () {
+      if (!progressQueued) { progressQueued = true; requestAnimationFrame(updateProgress); }
+    };
+    window.addEventListener('scroll', queueProgress, { passive: true });
+    window.addEventListener('resize', queueProgress);
+    window.addEventListener('load', queueProgress);
+    if ('ResizeObserver' in window) new ResizeObserver(queueProgress).observe(document.body); // page height changes (images, typewriter)
+    updateProgress();
+  }
+
   // Everything below only adds the entrance/scroll animations; the CSS keeps those targets hidden
   // until .is-in is added, so nothing flashes visible first (and nothing depends on an external library).
   document.documentElement.classList.add('js-ready');
