@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ---------- On-load entrances for whichever hero this page has ----------
-  var heroInner = Array.from(document.querySelectorAll('.hero-eyebrow, .hero-title, .hero-sub, .hero-actions'));
+  var heroInner = Array.from(document.querySelectorAll('.hero-title, .hero-sub, .hero-actions'));
   if (heroInner.length) {
     animate(heroInner, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: stagger(0.08), ease: 'easeOut' });
   }
