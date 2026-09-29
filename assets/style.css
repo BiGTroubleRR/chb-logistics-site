@@ -465,6 +465,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .service-photo img,.service-shot img{display:block;width:100%;height:100%;object-fit:cover}
 /* keeps the truck, drops the orange camera date stamp along the bottom edge */
 .service-photo--truck img{object-position:center 45%}
+.service-photo--fleet img{object-position:center 57%}
 
 /* Lead photo spans the full width, text sits below in two columns */
 .service-block.service-block--feature{grid-template-columns:1fr;gap:40px}
