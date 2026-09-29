@@ -352,13 +352,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .film--flip::before{transform:scaleX(-1)}
 .film-stage{position:relative;z-index:1}
 .film-video{
-  --feather-x:10px;--feather-y:8px;
   display:block;width:100%;height:auto;aspect-ratio:21/9;max-height:min(480px,calc(100vh - 190px));object-fit:cover;background:#0E1116;border:0;
-  /* soft edges: the film fades into the page, like the hero photo does */
-  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--feather-x),#000 calc(100% - var(--feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--feather-y),#000 calc(100% - var(--feather-y)),transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent,#000 var(--feather-x),#000 calc(100% - var(--feather-x)),transparent),linear-gradient(to bottom,transparent,#000 var(--feather-y),#000 calc(100% - var(--feather-y)),transparent);
-  mask-composite:intersect;
 }
 
 /* ---------- Network (partner facilities) ---------- */
@@ -506,7 +500,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   .corridor-grid{grid-template-columns:1fr;gap:32px}
   .fleet-stats{grid-template-columns:1fr;margin-top:32px}
-  .film-video{aspect-ratio:16/9;--feather-x:6px;--feather-y:5px}
+  .film-video{aspect-ratio:16/9}
   .film::before{background-image:url("film-hatch-mobile.svg")}
   .fleet-stat,.fleet-stat + .fleet-stat{padding:22px 0;border-left:0}
   .corridor-text{max-width:none}
