@@ -331,8 +331,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 
 /* ---------- Own fleet ---------- */
 .fleet{background:var(--paper);padding:80px 44px 88px;border-bottom:1px solid rgba(14,17,22,.12)}
-.fleet .section-head{margin-bottom:18px}
-.fleet-text{margin:0;max-width:640px;font:400 17px/1.6 var(--font-display);color:rgba(14,17,22,.72)}
+.fleet .section-head{margin-bottom:0}
 .fleet-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px}
 .fleet-stat{padding:26px 0 0;border-top:1px solid rgba(14,17,22,.16)}
 .fleet-stat + .fleet-stat{padding-left:32px;border-left:1px solid rgba(14,17,22,.16)}
