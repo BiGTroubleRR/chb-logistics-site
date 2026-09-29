@@ -172,6 +172,42 @@ img{max-width:100%;display:block}
 @keyframes chbtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker{background:#fff;overflow:hidden;padding:13px 0;white-space:nowrap;border-top:1px solid rgba(14,17,22,.12);border-bottom:1px solid rgba(14,17,22,.12)}
 .ticker-track{display:inline-flex;gap:44px;animation:chbtick 35s linear infinite;font:500 11px var(--font-mono);letter-spacing:.18em;color:var(--blue)}
+/* Business names in the ticker are links: hover stops the scroll and lights the item up like a button */
+.ticker-link{
+  --btn-fg:var(--blue);--btn-bg:#fff;
+  position:relative;isolation:isolate;display:inline-block;
+  padding:8px 14px;margin:-8px -14px;
+  color:inherit;text-decoration:none;
+  transition:color .2s ease .15s;
+}
+.ticker-link::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--btn-fg);
+  clip-path:polygon(-1% 0%,-1% 0%,-100% 100%,-1% 100%);
+  transition:clip-path .4s cubic-bezier(.25,0,0,1);
+}
+.ticker-link::before{
+  content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;opacity:0;
+  background-image:linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px));
+  background-size:100% 1px,100% 1px,1px 100%,1px 100%;
+  background-position:0 0,0 100%,0 0,100% 0;
+  background-repeat:no-repeat;
+  transition:inset .25s cubic-bezier(.25,0,0,1),opacity .2s ease;
+}
+.ticker-link:focus-visible{outline:none;color:var(--btn-bg)}
+.ticker-link:focus-visible::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+.ticker-link:focus-visible::before{inset:-3px;opacity:1}
+.ticker-track:has(.ticker-link:focus-visible){animation-play-state:paused}
+@media (hover:hover){
+  .ticker-track:has(.ticker-link:hover){animation-play-state:paused}
+  .ticker-link:hover{color:var(--btn-bg)}
+  .ticker-link:hover::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+  .ticker-link:hover::before{inset:-3px;opacity:1}
+}
+.ticker-link:active::before{inset:3px;opacity:1;transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){
+  .ticker-link,.ticker-link::before,.ticker-link::after{transition:none}
+}
 
 /* ---------- Mission strip ---------- */
 .mission{background:var(--paper);padding:96px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
