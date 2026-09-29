@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ---------- On-load entrances for whichever hero this page has ----------
-  var heroInner = Array.from(document.querySelectorAll('.hero-title, .hero-sub, .hero-actions'));
+  var heroInner = Array.from(document.querySelectorAll('.motto, .hero-title, .hero-sub, .hero-actions'));
   var heroPhoto = document.querySelector('.hero-photo');
   var facts = Array.from(document.querySelectorAll('.hero-fact'));
   var detailInner = Array.from(document.querySelectorAll('.detail-eyebrow, .detail-title'));

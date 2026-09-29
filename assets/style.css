@@ -254,6 +254,9 @@ img{max-width:100%;display:block}
 .hero-inner{position:relative;z-index:1;max-width:1000px;padding-bottom:56px}
 .hero-title{margin:0 0 26px;font:600 clamp(48px,9vw,116px)/.92 var(--font-display);letter-spacing:-.045em;color:var(--ink)}
 .hero-title .accent-word{color:var(--blue);font-weight:700}
+/* company motto: signature line above the big title */
+.motto{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 13px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.motto::before{content:"";flex:none;width:28px;height:2px;background:var(--blue)}
 .hero-sub{margin:0 0 38px;max-width:520px;font:400 18px/1.5 var(--font-display);color:rgba(14,17,22,.72)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
@@ -576,7 +579,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 /* ---------- Entrance and scroll reveals ----------
    Targets start hidden (only when scripting is on) and script.js adds .is-in when they should appear,
    so nothing flashes visible first. If the script never runs, everything appears after 4 s. */
-.js :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact){opacity:0;transform:translateY(18px)}
+.js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact){opacity:0;transform:translateY(18px)}
 .js .hero-photo{opacity:0}
 .js :is(.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats){opacity:0;transform:translateY(24px)}
 .js .biz-row{opacity:0;transform:translateX(-24px)}
@@ -595,12 +598,12 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .js .corridor-map.is-in .corridor-line path{transition:opacity .5s ease-out calc(var(--k,0) * .05s)}
 .js .corridor-map.is-in .corridor-marker{transition:opacity .35s ease-out calc(.25s + var(--k,0) * .06s)}
 html.js:not(.js-ready) .film::before{animation:rvfade .01s 4s forwards}
-html.js:not(.js-ready) :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
+html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
 @keyframes rvfallback{to{opacity:1;transform:none}}
 @keyframes rvfade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .js .film::before{opacity:1}
-  .js :is(.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
+  .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
   .js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:1}
 }
 
