@@ -342,8 +342,8 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .fleet-types .fleet-types-label{border:0;padding:9px 6px 9px 0;color:rgba(14,17,22,.5);font-size:10px;letter-spacing:.16em}
 
 /* ---------- Drone films (autoplay, muted, looping; started by script.js when in view) ---------- */
-.film{background:var(--paper);padding:56px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
-.film-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0E1116;border:1px solid rgba(14,17,22,.14)}
+.film{background:var(--paper);padding:48px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
+.film-video{display:block;width:min(100%,880px,calc((100vh - 190px) * 16 / 9));height:auto;aspect-ratio:16/9;margin:0 auto;background:#0E1116;border:1px solid rgba(14,17,22,.14)}
 
 /* ---------- Network (partner facilities) ---------- */
 .network{background:var(--paper);padding:80px 44px 96px;border-bottom:1px solid rgba(14,17,22,.12)}
