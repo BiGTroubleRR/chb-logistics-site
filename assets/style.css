@@ -94,9 +94,46 @@ img{max-width:100%;display:block}
   .nav-dropdown a,.nav-dropdown a::before,.nav-dropdown a::after{transition:none}
 }
 
-.lang-switch{font:500 10px var(--font-mono);letter-spacing:.12em;color:rgba(14,17,22,.45);text-decoration:none;display:flex;gap:6px}
-.lang-switch b{color:var(--ink);font-weight:600}
-.lang-switch span{color:rgba(14,17,22,.25)}
+.lang-switch{
+  --btn-fg:var(--blue);--btn-bg:#fff;
+  position:relative;isolation:isolate;
+  font:500 10px var(--font-mono);letter-spacing:.12em;color:rgba(14,17,22,.45);text-decoration:none;display:flex;gap:6px;
+  padding:9px 12px;margin:-9px -12px;
+  transition:color .2s ease .15s;
+}
+.lang-switch b{color:var(--ink);font-weight:600;transition:color .2s ease .15s}
+.lang-switch span{color:rgba(14,17,22,.25);transition:color .2s ease .15s}
+/* same hover animation as the buttons: diagonal fill, label flip, corner brackets */
+.lang-switch::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--btn-fg);
+  clip-path:polygon(-1% 0%,-1% 0%,-100% 100%,-1% 100%);
+  transition:clip-path .4s cubic-bezier(.25,0,0,1);
+}
+.lang-switch::before{
+  content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;opacity:0;
+  background-image:linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px));
+  background-size:100% 1px,100% 1px,1px 100%,1px 100%;
+  background-position:0 0,0 100%,0 0,100% 0;
+  background-repeat:no-repeat;
+  transition:inset .25s cubic-bezier(.25,0,0,1),opacity .2s ease;
+}
+.lang-switch:focus-visible{outline:none;color:rgba(255,255,255,.85)}
+.lang-switch:focus-visible b{color:var(--btn-bg)}
+.lang-switch:focus-visible span{color:rgba(255,255,255,.55)}
+.lang-switch:focus-visible::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+.lang-switch:focus-visible::before{inset:-3px;opacity:1}
+@media (hover:hover){
+  .lang-switch:hover{color:rgba(255,255,255,.85)}
+  .lang-switch:hover b{color:var(--btn-bg)}
+  .lang-switch:hover span{color:rgba(255,255,255,.55)}
+  .lang-switch:hover::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+  .lang-switch:hover::before{inset:-3px;opacity:1}
+}
+.lang-switch:active::before{inset:3px;opacity:1;transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){
+  .lang-switch,.lang-switch b,.lang-switch span,.lang-switch::before,.lang-switch::after{transition:none}
+}
 
 /* ---------- Buttons ----------
    Hatched outline with corner brackets. On hover a solid fill sweeps in diagonally, the label
