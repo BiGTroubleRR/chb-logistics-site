@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ---------- Scroll-triggered reveals below the fold ----------
-  document.querySelectorAll('.mission-grid, .contact-grid, .cta-band, .overview-grid, .footer-top, .network-grid, .fleet-stats').forEach(function (el) {
+  document.querySelectorAll('.contact-grid, .cta-band, .overview-grid, .footer-top, .network-grid, .fleet-stats').forEach(function (el) {
     whenVisible(el, function () { show(el, 0); });
   });
 

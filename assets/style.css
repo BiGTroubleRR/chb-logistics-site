@@ -313,10 +313,6 @@ img{max-width:100%;display:block}
 }
 
 /* ---------- Mission strip ---------- */
-.mission{background:var(--paper);padding:96px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
-.mission-grid{display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start}
-.mission-label{font:700 13px var(--font-mono);letter-spacing:.14em;color:var(--blue);padding-top:12px}
-.mission-text{margin:0;max-width:900px;font:400 clamp(20px,2.4vw,30px)/1.42 var(--font-display);letter-spacing:-.015em;color:var(--ink)}
 
 /* ---------- Business list (homepage) ---------- */
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:46px;flex-wrap:wrap;gap:12px}
@@ -581,7 +577,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
    so nothing flashes visible first. If the script never runs, everything appears after 4 s. */
 .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact){opacity:0;transform:translateY(18px)}
 .js .hero-photo{opacity:0}
-.js :is(.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats){opacity:0;transform:translateY(24px)}
+.js :is(.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats){opacity:0;transform:translateY(24px)}
 .js .biz-row{opacity:0;transform:translateX(-24px)}
 .js .service-block{opacity:0;transform:translateY(20px)}
 .js .timeline-item > *{opacity:0;transform:translateY(20px)}
@@ -598,12 +594,12 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .js .corridor-map.is-in .corridor-line path{transition:opacity .5s ease-out calc(var(--k,0) * .05s)}
 .js .corridor-map.is-in .corridor-marker{transition:opacity .35s ease-out calc(.25s + var(--k,0) * .06s)}
 html.js:not(.js-ready) .film::before{animation:rvfade .01s 4s forwards}
-html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
+html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
 @keyframes rvfallback{to{opacity:1;transform:none}}
 @keyframes rvfade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .js .film::before{opacity:1}
-  .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.mission-grid,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
+  .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
   .js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:1}
 }
 
@@ -635,8 +631,7 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .fact-table > div.label{padding-bottom:0}
   .fact-table > div:not(.label){padding-top:6px}
   .fact-table > div:not(.label):nth-child(n+3){border-top:0}
-  .mission,.business,.contact,.corridor,.fleet,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
-  .mission-grid{grid-template-columns:1fr;gap:16px}
+  .business,.contact,.corridor,.fleet,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
   .biz-row{grid-template-columns:1fr;gap:14px}
   .biz-photo{width:100%}
   .biz-more{justify-self:start}
