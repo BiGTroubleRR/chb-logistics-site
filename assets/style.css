@@ -44,6 +44,41 @@ img{max-width:100%;display:block}
 }
 .nav-link:hover{border-color:var(--blue);color:var(--blue)}
 .nav-link.is-current{color:var(--blue);border-color:var(--blue)}
+/* "About us": same hover animation as the language switcher (diagonal fill, label flip, corner brackets) */
+.nav-link[href$="company-overview.html"]{
+  --btn-fg:var(--blue);--btn-bg:#fff;
+  position:relative;isolation:isolate;display:inline-block;
+  padding:9px 14px;margin:-9px -14px;border-bottom:0;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:transparent;
+  transition:color .2s ease .15s,text-decoration-color .2s ease .15s;
+}
+.nav-link[href$="company-overview.html"].is-current{text-decoration-color:var(--blue)}
+.nav-link[href$="company-overview.html"]::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--btn-fg);
+  clip-path:polygon(-1% 0%,-1% 0%,-100% 100%,-1% 100%);
+  transition:clip-path .4s cubic-bezier(.25,0,0,1);
+}
+.nav-link[href$="company-overview.html"]::before{
+  content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;opacity:0;
+  background-image:linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px));
+  background-size:100% 1px,100% 1px,1px 100%,1px 100%;
+  background-position:0 0,0 100%,0 0,100% 0;
+  background-repeat:no-repeat;
+  transition:inset .25s cubic-bezier(.25,0,0,1),opacity .2s ease;
+}
+.nav-link[href$="company-overview.html"]:focus-visible{outline:none;color:var(--btn-bg);text-decoration-color:transparent}
+.nav-link[href$="company-overview.html"]:focus-visible::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+.nav-link[href$="company-overview.html"]:focus-visible::before{inset:-3px;opacity:1}
+@media (hover:hover){
+  .nav-link[href$="company-overview.html"]:hover{color:var(--btn-bg);border-color:transparent;text-decoration-color:transparent}
+  .nav-link[href$="company-overview.html"]:hover::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+  .nav-link[href$="company-overview.html"]:hover::before{inset:-3px;opacity:1}
+}
+.nav-link[href$="company-overview.html"]:active::before{inset:3px;opacity:1;transition-duration:.12s}
+@media (prefers-reduced-motion:reduce){
+  .nav-link[href$="company-overview.html"],.nav-link[href$="company-overview.html"]::before,.nav-link[href$="company-overview.html"]::after{transition:none}
+}
 
 .nav-item-dropdown{position:relative}
 .nav-dropdown{
@@ -93,7 +128,6 @@ img{max-width:100%;display:block}
 }
 .nav-dropdown a:active::before{inset:3px;opacity:1;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
-  .js .film::before{opacity:1}
   .nav-dropdown a,.nav-dropdown a::before,.nav-dropdown a::after{transition:none}
 }
 
@@ -135,7 +169,6 @@ img{max-width:100%;display:block}
 }
 .lang-switch:active::before{inset:3px;opacity:1;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
-  .js .film::before{opacity:1}
   .lang-switch,.lang-switch b,.lang-switch span,.lang-switch::before,.lang-switch::after{transition:none}
 }
 
@@ -194,7 +227,6 @@ img{max-width:100%;display:block}
 .biz-row:active .biz-more::before{inset:3px;transition-duration:.12s}
 :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more):active:not(:disabled)::before{inset:3px;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
-  .js .film::before{opacity:1}
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more),
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more)::before,
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more)::after{transition:none}
@@ -270,7 +302,6 @@ img{max-width:100%;display:block}
 }
 .ticker-link:active::before{inset:3px;opacity:1;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
-  .js .film::before{opacity:1}
   .ticker-link,.ticker-link::before,.ticker-link::after{transition:none}
 }
 
