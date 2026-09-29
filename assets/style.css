@@ -208,12 +208,6 @@ img{max-width:100%;display:block}
 
 .nav-mobile{display:none}
 
-/* ---------- Breadcrumb strip ---------- */
-.crumb{
-  background:var(--paper);padding:22px 44px 0;
-  font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.45);
-}
-
 /* ---------- Hero (inspired by 1a: paper + hairline grid, blue as accent only) ---------- */
 .hero{position:relative;background:var(--paper);overflow:hidden;padding:78px 44px 0;background-image:linear-gradient(90deg,rgba(14,17,22,.07) 1px,transparent 1px);background-size:120px 100%}
 .hero-photo{
@@ -431,7 +425,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:22px;font:400 12px var(--font-mono);color:rgba(255,255,255,.42);flex-wrap:wrap;gap:10px}
 
 /* ---------- Inner page hero (Company overview / business pages) ---------- */
-.page-hero{background:var(--paper);padding:34px 44px 80px}
+.page-hero{background:var(--paper);padding:64px 44px 80px}
 .page-title{margin:0 0 46px;font:600 clamp(40px,7vw,88px)/.94 var(--font-display);letter-spacing:-.045em;color:var(--ink)}
 .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .fact-table{display:grid;grid-template-columns:220px 1fr;border-top:1px solid rgba(14,17,22,.16)}
