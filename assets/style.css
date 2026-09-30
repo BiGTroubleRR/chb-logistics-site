@@ -274,9 +274,10 @@ img{max-width:100%;display:block}
 .hero-sub{margin:0 0 38px;max-width:520px;font:400 18px/1.5 var(--font-display);color:rgba(14,17,22,.72)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 
-.hero-facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px dashed rgba(14,17,22,.32)}
-.hero-fact{padding:26px 26px 30px 0;border-left:1px dashed rgba(14,17,22,.32)}
-.hero-fact:first-child{padding-left:0;border-left:0}
+/* cell outline: dashes drawn with gradients so their length (16px dash, 10px gap) does not depend on the 1px line width */
+.hero-facts{--dash:rgba(14,17,22,.32);position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid transparent;background:repeating-linear-gradient(90deg,var(--dash) 0 16px,transparent 16px 26px) 0 0/100% 1px no-repeat border-box}
+.hero-fact{padding:26px 26px 30px 0;border-left:1px solid transparent;background:repeating-linear-gradient(180deg,var(--dash) 0 16px,transparent 16px 26px) 0 0/1px 100% no-repeat border-box}
+.hero-fact:first-child{padding-left:0;border-left:0;background:none}
 /* Blue corners in every fact cell: top right and bottom left, static */
 .hero-fact{position:relative}
 .hero-fact::after{
@@ -680,7 +681,7 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .biz-photo{width:100%}
   .biz-more{justify-self:start}
   .hero-facts{grid-template-columns:1fr 1fr;gap:20px 24px}
-  .hero-fact{border-left:0;padding:16px 0 0;border-top:1px dashed rgba(14,17,22,.32)}
+  .hero-fact{border-left:0;padding:16px 0 0;border-top:1px solid transparent;background:repeating-linear-gradient(90deg,var(--dash) 0 16px,transparent 16px 26px) 0 0/100% 1px no-repeat border-box}
   .hero-fact::after{display:none}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   .corridor-grid{grid-template-columns:1fr;gap:32px}
