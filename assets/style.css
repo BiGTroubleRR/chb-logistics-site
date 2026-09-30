@@ -247,7 +247,7 @@ img{max-width:100%;display:block}
   :is(.btn-cta,.btn-solid,.btn-outline,.btn-submit,.biz-more)::after{transition:none}
 }
 /* per-button colour + size */
-.btn-cta{padding:12px 18px}
+.btn-cta{padding:12px 18px;font-size:12.5px;font-weight:700}
 .btn-solid,.btn-outline{padding:17px 28px;font-size:13.5px;font-weight:700}
 .btn-outline{--btn-fg:var(--ink)}
 .cta-band .btn-solid{--btn-fg:#fff;--btn-bg:var(--blue)}
