@@ -282,8 +282,8 @@ img{max-width:100%;display:block}
 .hero-fact::after{
   content:"";position:absolute;inset:14px;pointer-events:none;
   background:
-    linear-gradient(var(--blue),var(--blue)) 100% 0/16px 2px,linear-gradient(var(--blue),var(--blue)) 100% 0/2px 16px,
-    linear-gradient(var(--blue),var(--blue)) 0 100%/16px 2px,linear-gradient(var(--blue),var(--blue)) 0 100%/2px 16px;
+    linear-gradient(var(--blue),var(--blue)) 100% 0/16px 1px,linear-gradient(var(--blue),var(--blue)) 100% 0/1px 16px,
+    linear-gradient(var(--blue),var(--blue)) 0 100%/16px 1px,linear-gradient(var(--blue),var(--blue)) 0 100%/1px 16px;
   background-repeat:no-repeat;
 }
 /* Facts span the full page width. Column edges snap to the hero's 120px background lines, so every divider sits on a line
