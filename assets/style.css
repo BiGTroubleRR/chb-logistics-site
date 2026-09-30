@@ -10,14 +10,19 @@
   --white:#fff;
   --font-display:'Open Sans', system-ui, sans-serif;
   --font-mono:'Open Sans', system-ui, sans-serif;
+  /* header: big logo at the top of the page, smaller once scrolled (html.is-scrolled is set by script.js) */
+  --header-full:112px;--header-small:76px;--logo-full:66px;--logo-small:42px;
+  --header-h:var(--header-full);--logo-h:var(--logo-full);
 }
+html.is-scrolled{--header-h:var(--header-small);--logo-h:var(--logo-small)}
+@media (max-width:960px){:root{--header-full:84px;--header-small:64px;--logo-full:46px;--logo-small:34px}}
 
 *{box-sizing:border-box}
 a,button{-webkit-tap-highlight-color:transparent}
-section[id]{scroll-margin-top:74px}
+section[id]{scroll-margin-top:var(--header-small)}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
+  margin:0;padding-top:var(--header-full); /* room for the fixed header, so it can shrink without moving the page */
   background:var(--paper);
   font-family:var(--font-display);
   color:var(--ink);
@@ -28,10 +33,11 @@ img{max-width:100%;display:block}
 
 /* ---------- Header (light, paper — logo sits on it directly, no chip needed) ---------- */
 .site-header{
-  position:sticky;top:0;z-index:50;
+  position:fixed;top:0;left:0;right:0;z-index:50;
   display:flex;align-items:center;justify-content:space-between;
-  height:74px;padding:0 44px;
+  height:var(--header-h);padding:0 44px;
   background:var(--paper);border-bottom:1px solid rgba(14,17,22,.14);
+  transition:height .25s ease;
 }
 /* Scroll progress: thin bar on the header's bottom edge that fills as the page is scrolled */
 .scroll-progress{
@@ -42,7 +48,8 @@ img{max-width:100%;display:block}
 }
 @media (prefers-reduced-motion:reduce){.scroll-progress{transition:none}}
 .logo{display:inline-flex;align-items:center;text-decoration:none;line-height:0}
-.logo img{display:block;height:34px;width:auto}
+.logo img{display:block;height:var(--logo-h);width:auto;transition:height .25s ease}
+@media (prefers-reduced-motion:reduce){.site-header,.logo img{transition:none}}
 
 .nav{display:flex;align-items:center;gap:32px}
 .nav-links{display:flex;align-items:center;gap:32px;list-style:none;margin:0;padding:0}
@@ -694,7 +701,7 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .form-row{grid-template-columns:1fr}
 
   .nav-mobile{
-    display:block;position:fixed;inset:74px 0 0 0;background:var(--paper);z-index:40;
+    display:block;position:fixed;inset:var(--header-h) 0 0 0;background:var(--paper);z-index:40;
     padding:20px;overflow-y:auto;
     transform:translateX(100%);visibility:hidden;
     transition:transform .28s ease,visibility .28s;

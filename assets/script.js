@@ -124,6 +124,12 @@ document.addEventListener('DOMContentLoaded', function () {
       var scrollable = document.documentElement.scrollHeight - window.innerHeight;
       var p = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
       progressBar.style.transform = 'scaleX(' + p + ')';
+
+      // big logo at the top, smaller once scrolled (two thresholds so it does not flicker at the edge)
+      var y = window.scrollY;
+      var root = document.documentElement;
+      if (y > 40) root.classList.add('is-scrolled');
+      else if (y < 10) root.classList.remove('is-scrolled');
     };
     var queueProgress = function () {
       if (!progressQueued) { progressQueued = true; requestAnimationFrame(updateProgress); }
