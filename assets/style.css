@@ -467,7 +467,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .field input{height:46px}
 .field textarea{height:118px;resize:vertical;font-family:var(--font-display)}
 .field input:focus,.field textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
-.btn-submit{display:flex;width:100%;padding:19px 26px;font-size:12px}
+.btn-submit{display:flex;width:100%;padding:19px 26px;font-size:12px;font-weight:700}
 .btn-submit:disabled{opacity:.6;cursor:not-allowed}
 .form-note{margin:14px 0 0;font:400 13px/1.5 var(--font-display);color:rgba(14,17,22,.55)}
 .form-note.is-success{color:var(--blue);font-weight:600}
