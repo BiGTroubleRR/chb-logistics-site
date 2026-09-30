@@ -269,7 +269,7 @@ img{max-width:100%;display:block}
 .hero-inner{position:relative;z-index:1;max-width:1000px;padding-bottom:56px}
 .hero-title{margin:0 0 26px;font:600 clamp(48px,9vw,116px)/.92 var(--font-display);letter-spacing:-.045em;color:var(--ink)}
 .hero-title .accent-word{color:var(--blue);font-weight:700}
-.fade-word{color:var(--blue-accent);font-weight:700}
+.fade-word{color:var(--blue);font-weight:700}
 /* company motto: signature line above the big title */
 .motto{display:flex;align-items:center;gap:14px;margin:0 0 22px;font:700 13px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
 .hero-sub{margin:0 0 38px;max-width:520px;font:400 18px/1.5 var(--font-display);color:rgba(14,17,22,.72)}
