@@ -270,11 +270,16 @@ img{max-width:100%;display:block}
 .hero-facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(14,17,22,.16)}
 .hero-fact{padding:26px 26px 30px 0;border-left:1px solid rgba(14,17,22,.16)}
 .hero-fact:first-child{padding-left:0;border-left:0}
+/* three facts whose dividers sit exactly on the hero's 120px background lines (lines at 240 and 480, hero padding is 44) */
+@media (min-width:961px){
+  .hero-facts{grid-template-columns:196px 240px 240px}
+  .hero-fact:first-child{padding-right:12px}
+  .fact-num{white-space:nowrap}
+}
 .fact-num{font:600 46px/1 var(--font-display);letter-spacing:-.03em;color:var(--ink)}
 .fact-num.accent{color:var(--blue)}
 /* "CZ-HU-SK" is wider than the numbers: keep it on one line and let it shrink with the column */
 .fact-num.accent{white-space:nowrap}
-@media (max-width:1200px){.fact-num.accent{font-size:min(46px,4vw)}}
 @media (max-width:960px){.fact-num.accent{font-size:min(46px,calc((100vw - 48px) / 10))}}
 .fact-label{margin-top:9px;font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
 
