@@ -307,7 +307,7 @@ img{max-width:100%;display:block}
 /* ---------- Ticker (moving text, recolored to match the light theme) ---------- */
 @keyframes chbtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker{background:#EFEBFA;overflow:hidden;padding:13px 0;white-space:nowrap;border-top:1px solid rgba(41,23,111,.16);border-bottom:1px solid rgba(41,23,111,.16)}
-.ticker-track{display:inline-flex;gap:44px;animation:chbtick 45s linear infinite;font:500 11px var(--font-mono);letter-spacing:.18em;color:var(--blue)}
+.ticker-track{display:inline-flex;gap:44px;animation:chbtick 45s linear infinite reverse;font:500 11px var(--font-mono);letter-spacing:.18em;color:var(--blue)}
 /* Business names in the ticker are links: hover stops the scroll and lights the item up like a button */
 .ticker-link{
   --btn-fg:var(--blue);--btn-bg:#fff;
