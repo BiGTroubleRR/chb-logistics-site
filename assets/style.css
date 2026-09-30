@@ -296,9 +296,10 @@ img{max-width:100%;display:block}
     .hero-facts{grid-template-columns:round(nearest,33.333%,120px) round(nearest,33.333%,120px) 1fr}
   }
   .hero-fact:first-child{padding-left:44px;padding-right:12px}
-  .hero-fact:not(:first-child){padding-left:32px}
+  .hero-fact:not(:first-child){padding-left:43px} /* + 1px divider = 44px, same as the first cell */
   .fact-num{white-space:nowrap}
 }
+@media (min-width:961px) and (max-width:1100px){.fact-num.accent{font-size:40px}}
 .fact-num{font:600 46px/1 var(--font-display);letter-spacing:-.03em;color:var(--ink)}
 .fact-num.accent{color:var(--blue)}
 /* "CZ-HU-SK" is wider than the numbers: keep it on one line and let it shrink with the column */
