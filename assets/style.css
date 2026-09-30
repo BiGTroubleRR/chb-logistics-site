@@ -251,7 +251,7 @@ img{max-width:100%;display:block}
 .btn-solid,.btn-outline{padding:17px 28px;font-size:13.5px;font-weight:700}
 .btn-outline{--btn-fg:var(--ink)}
 .cta-band .btn-solid{--btn-fg:#fff;--btn-bg:var(--blue)}
-.biz-more{--btn-fg:var(--ink);justify-self:end;align-self:start;margin-top:7px;padding:13px 18px}
+.biz-more{--btn-fg:var(--ink);justify-self:end;align-self:start;margin-top:7px;padding:13px 18px;font-weight:700}
 
 .nav-toggle{display:none;flex-direction:column;gap:5px;width:26px;height:26px;justify-content:center;background:none;border:0;cursor:pointer;padding:0}
 .nav-toggle span{height:2px;background:var(--ink);border-radius:1px}
