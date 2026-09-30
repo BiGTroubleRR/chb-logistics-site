@@ -277,28 +277,15 @@ img{max-width:100%;display:block}
 .hero-facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(14,17,22,.16)}
 .hero-fact{padding:26px 26px 30px 0;border-left:1px solid rgba(14,17,22,.16)}
 .hero-fact:first-child{padding-left:0;border-left:0}
-/* Blue accents in every fact cell: corner brackets (top right) and a hatch-to-solid strip on the bottom edge */
-.hero-fact{position:relative;--fact-pad:0px}
-.hero-fact:first-child{--fact-pad:0px}
-.hero-fact::before{
-  content:"";position:absolute;left:var(--fact-pad);bottom:0;width:120px;height:10px;pointer-events:none;
-  background:url("film-hatch.svg") 0 0/100% 100% no-repeat;
-  transform-origin:left center;
-  transition:width .4s cubic-bezier(.25,0,0,1),transform .5s ease calc(var(--d,0s) + .3s);
-}
+/* Blue corners in every fact cell: top right and bottom left, static */
+.hero-fact{position:relative}
 .hero-fact::after{
-  content:"";position:absolute;top:16px;right:16px;width:26px;height:26px;pointer-events:none;
+  content:"";position:absolute;inset:14px;pointer-events:none;
   background:
-    linear-gradient(var(--blue),var(--blue)) 0 0/8px 2px,linear-gradient(var(--blue),var(--blue)) 0 0/2px 8px,
-    linear-gradient(var(--blue),var(--blue)) 100% 0/8px 2px,linear-gradient(var(--blue),var(--blue)) 100% 0/2px 8px,
-    linear-gradient(var(--blue),var(--blue)) 0 100%/8px 2px,linear-gradient(var(--blue),var(--blue)) 0 100%/2px 8px,
-    linear-gradient(var(--blue),var(--blue)) 100% 100%/8px 2px,linear-gradient(var(--blue),var(--blue)) 100% 100%/2px 8px;
+    linear-gradient(var(--blue),var(--blue)) 100% 0/16px 2px,linear-gradient(var(--blue),var(--blue)) 100% 0/2px 16px,
+    linear-gradient(var(--blue),var(--blue)) 0 100%/16px 2px,linear-gradient(var(--blue),var(--blue)) 0 100%/2px 16px;
   background-repeat:no-repeat;
 }
-.js .hero-fact::before{transform:scaleX(0)}
-.js .hero-fact.is-in::before{transform:scaleX(1)}
-@media (hover:hover){.hero-fact:hover::before{width:calc(100% - var(--fact-pad))}}
-@media (prefers-reduced-motion:reduce){.hero-fact::before{transition:none}.js .hero-fact::before{transform:none}}
 /* Facts span the full page width. Column edges snap to the hero's 120px background lines, so every divider sits on a line
    (the first column starts at the page edge, its text is indented by the 44px page padding). */
 @media (min-width:961px){
@@ -307,7 +294,7 @@ img{max-width:100%;display:block}
     .hero-facts{grid-template-columns:round(nearest,33.333%,120px) round(nearest,33.333%,120px) 1fr}
   }
   .hero-fact:first-child{padding-left:44px;padding-right:12px}
-  .hero-fact:first-child{--fact-pad:44px}
+  .hero-fact:not(:first-child){padding-left:32px}
   .fact-num{white-space:nowrap}
 }
 .fact-num{font:600 46px/1 var(--font-display);letter-spacing:-.03em;color:var(--ink)}
@@ -693,9 +680,8 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .biz-photo{width:100%}
   .biz-more{justify-self:start}
   .hero-facts{grid-template-columns:1fr 1fr;gap:20px 24px}
-  .hero-fact{border-left:0;padding:16px 0 20px;border-top:1px solid rgba(14,17,22,.16)}
+  .hero-fact{border-left:0;padding:16px 0 0;border-top:1px solid rgba(14,17,22,.16)}
   .hero-fact::after{display:none}
-  .hero-fact::before{width:72px}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   .corridor-grid{grid-template-columns:1fr;gap:32px}
   .fleet-stats{grid-template-columns:1fr;margin-top:32px}
