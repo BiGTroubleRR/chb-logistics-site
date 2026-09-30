@@ -254,7 +254,7 @@ img{max-width:100%;display:block}
 /* ---------- Hero (inspired by 1a: paper + hairline grid, blue as accent only) ---------- */
 .hero{position:relative;background:var(--paper);overflow:hidden;padding:78px 44px 0;background-image:linear-gradient(90deg,rgba(14,17,22,.07) 1px,transparent 1px);background-size:120px 100%}
 .hero-photo{
-  position:absolute;top:0;right:0;bottom:125px;width:min(50%,900px);z-index:0;
+  position:absolute;top:0;right:0;bottom:130px;width:min(50%,900px);z-index:0; /* 130px = height of .hero-facts, so the photo ends exactly on its top line */
   -webkit-mask-image:linear-gradient(to right,transparent,black 22%);
   mask-image:linear-gradient(to right,transparent,black 22%);
 }
@@ -270,10 +270,14 @@ img{max-width:100%;display:block}
 .hero-facts{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(14,17,22,.16)}
 .hero-fact{padding:26px 26px 30px 0;border-left:1px solid rgba(14,17,22,.16)}
 .hero-fact:first-child{padding-left:0;border-left:0}
-/* three facts whose dividers sit exactly on the hero's 120px background lines (lines at 240 and 480, hero padding is 44) */
+/* Facts span the full page width. Column edges snap to the hero's 120px background lines, so every divider sits on a line
+   (the first column starts at the page edge, its text is indented by the 44px page padding). */
 @media (min-width:961px){
-  .hero-facts{grid-template-columns:196px 240px 240px}
-  .hero-fact:first-child{padding-right:12px}
+  .hero-facts{margin:0 -44px;grid-template-columns:repeat(3,1fr)}
+  @supports (width:round(nearest,100%,120px)){
+    .hero-facts{grid-template-columns:round(nearest,33.333%,120px) round(nearest,33.333%,120px) 1fr}
+  }
+  .hero-fact:first-child{padding-left:44px;padding-right:12px}
   .fact-num{white-space:nowrap}
 }
 .fact-num{font:600 46px/1 var(--font-display);letter-spacing:-.03em;color:var(--ink)}
