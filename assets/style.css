@@ -248,7 +248,7 @@ img{max-width:100%;display:block}
 }
 /* per-button colour + size */
 .btn-cta{padding:12px 18px}
-.btn-solid,.btn-outline{padding:17px 28px;font-size:12px}
+.btn-solid,.btn-outline{padding:17px 28px;font-size:13.5px;font-weight:700}
 .btn-outline{--btn-fg:var(--ink)}
 .cta-band .btn-solid{--btn-fg:#fff;--btn-bg:var(--blue)}
 .biz-more{--btn-fg:var(--ink);justify-self:end;align-self:start;margin-top:7px;padding:13px 18px}
