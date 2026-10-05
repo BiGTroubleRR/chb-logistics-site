@@ -55,6 +55,12 @@ document.addEventListener('DOMContentLoaded', function () {
       var open = mobileNav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    // menu items arrive one after another when opening and leave in reverse order when closing (delays set in CSS)
+    var menuItems = mobileNav.querySelectorAll(':scope > ul > li, :scope > .nav-mobile-foot');
+    menuItems.forEach(function (el, i) {
+      el.style.setProperty('--i', i);
+      el.style.setProperty('--r', menuItems.length - 1 - i);
+    });
     mobileNav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         mobileNav.classList.remove('is-open');

@@ -254,7 +254,11 @@ img{max-width:100%;display:block}
 .biz-more{--btn-fg:var(--ink);justify-self:end;align-self:start;margin-top:7px;padding:13px 18px;font-weight:700}
 
 .nav-toggle{display:none;flex-direction:column;gap:5px;width:26px;height:26px;justify-content:center;background:none;border:0;cursor:pointer;padding:0}
-.nav-toggle span{height:2px;background:var(--ink);border-radius:1px}
+.nav-toggle span{height:2px;background:var(--ink);border-radius:1px;transition:transform .3s ease,opacity .2s ease}
+/* three bars turn into an X when the menu is open (top and bottom bar rotate, the middle one fades) */
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 .nav-mobile{display:none}
 
@@ -714,17 +718,43 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .footer-cols{gap:40px}
   .form-row{grid-template-columns:1fr}
 
+  /* Menu: the white panel grows as a circle out of the toggle button and shrinks back into it; the items fly in one by one */
   .nav-mobile{
+    --spring:cubic-bezier(.2,.8,.2,1);
+    --origin:calc(100% - 33px) calc(var(--header-h) / -2);
     display:block;position:fixed;inset:var(--header-h) 0 0 0;background:var(--paper);z-index:40;
     padding:20px;overflow-y:auto;
-    transform:translateX(100%);visibility:hidden;
-    transition:transform .28s ease,visibility .28s;
+    clip-path:circle(0px at var(--origin));visibility:hidden;
+    transition:clip-path .4s cubic-bezier(.4,0,.2,1) .2s,visibility 0s linear .6s;
   }
-  .nav-mobile.is-open{transform:translateX(0);visibility:visible}
+  @supports (transition-timing-function:linear(0,1)){
+    .nav-mobile{--spring:linear(0,.22 6%,.62 13%,.92 20%,1.07 27%,1.09 33%,1.04 41%,.99 52%,1 70%,1)}
+  }
+  .nav-mobile.is-open{
+    clip-path:circle(150vmax at var(--origin));visibility:visible;
+    transition:clip-path .8s var(--spring),visibility 0s;
+  }
+  .nav-mobile > ul > li,.nav-mobile-foot{
+    opacity:0;transform:translateY(50px);
+    transition:opacity .25s ease calc(var(--r,0) * .05s),transform .3s ease calc(var(--r,0) * .05s);
+  }
+  .nav-mobile.is-open > ul > li,.nav-mobile.is-open .nav-mobile-foot{
+    opacity:1;transform:none;
+    transition:opacity .4s ease calc(.2s + var(--i,0) * .07s),transform .6s cubic-bezier(.2,.9,.3,1.15) calc(.2s + var(--i,0) * .07s);
+  }
   .nav-mobile ul{list-style:none;margin:0;padding:0}
   .nav-mobile > ul > li{border-bottom:1px solid rgba(14,17,22,.14)}
-  .nav-mobile a{display:block;padding:16px 4px;color:var(--ink);text-decoration:none;font:500 16px var(--font-display)}
+  .nav-mobile a{display:block;padding:16px 4px;color:var(--ink);text-decoration:none;font:500 16px var(--font-display);transform-origin:left center;transition:transform .15s ease}
+  .nav-mobile a:active{transform:scale(.95)}
+  @media (hover:hover){.nav-mobile a:hover{transform:scale(1.04)}}
   .nav-mobile .sub-list{padding-left:14px}
   .nav-mobile .sub-list a{color:rgba(14,17,22,.65);font-size:14px;padding:12px 4px}
   .nav-mobile-foot{display:flex;gap:12px;padding:20px 4px}
+}
+@media (max-width:960px) and (prefers-reduced-motion:reduce){
+  .nav-mobile{clip-path:none;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s}
+  .nav-mobile.is-open{clip-path:none;opacity:1;transition:opacity .2s ease,visibility 0s}
+  .nav-mobile > ul > li,.nav-mobile-foot,.nav-mobile.is-open > ul > li,.nav-mobile.is-open .nav-mobile-foot{opacity:1;transform:none;transition:none}
+  .nav-mobile a,.nav-mobile a:active,.nav-mobile a:hover{transform:none;transition:none}
+  .nav-toggle span{transition:none}
 }
