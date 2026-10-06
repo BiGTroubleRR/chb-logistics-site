@@ -509,6 +509,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .fact-table{display:grid;grid-template-columns:220px 1fr;border-top:1px solid rgba(14,17,22,.16)}
 .fact-table > div{padding:22px 0;font:400 19px/1.5 var(--font-display);color:var(--ink)}
 .fact-table > div.label{font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
+.fact-table > div.accent{color:var(--blue)}
 /* placeholder for content that still has to be written */
 .todo-note{display:inline-block;padding:10px 14px;border:2px dashed #d97706;background:#fff7e6;color:#8a4b00;font:700 13px/1.4 var(--font-mono);letter-spacing:.14em}
 .fact-table > div:nth-child(n+3){border-top:1px solid rgba(14,17,22,.16)}
