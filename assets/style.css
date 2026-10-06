@@ -381,28 +381,6 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .biz-list{list-style:none;margin:0;padding:0;max-width:340px}
 .biz-list li{position:relative;padding:13px 0 13px 24px;border-bottom:1px solid rgba(14,17,22,.14);font:600 15px/1.3 var(--font-display);color:var(--ink)}
 .biz-list li:first-child{border-top:1px solid rgba(14,17,22,.14)}
-/* battery item: a small thunderstorm behind the text. Jagged bolts strike at different spots and times (quick double flash,
-   then dark for a few seconds); the row lights up faintly with the first bolt. */
-.biz-battery{overflow:hidden;isolation:isolate}
-.biz-battery .storm{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.biz-battery .storm::before{
-  content:"";position:absolute;inset:0;opacity:0;
-  background:radial-gradient(ellipse at 40% 50%,rgba(127,106,206,.38),rgba(127,106,206,.08) 70%,transparent);
-  animation:storm-sky 3.1s linear .3s infinite;
-}
-.biz-battery .zap{
-  position:absolute;top:-2px;width:20px;height:52px;opacity:0;
-  fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;
-  filter:drop-shadow(0 0 3px rgba(127,106,206,1)) drop-shadow(0 0 9px rgba(127,106,206,.8));
-  animation:storm-strike 3.1s steps(1,end) .3s infinite;
-}
-.biz-battery .z1{left:6%}
-.biz-battery .z2{left:30%;animation-duration:3.7s;animation-delay:1.4s}
-.biz-battery .z3{left:56%;animation-duration:4.3s;animation-delay:2.2s}
-.biz-battery .z4{left:84%;animation-duration:5s;animation-delay:.9s}
-@keyframes storm-strike{0%{opacity:0}3%{opacity:1}5%{opacity:.15}7%{opacity:1}10%{opacity:0}100%{opacity:0}}
-@keyframes storm-sky{0%{opacity:0}3%{opacity:1}5%{opacity:.2}7%{opacity:.9}14%{opacity:0}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.biz-battery .storm{display:none}}
 .service-copy .biz-list{max-width:520px;margin-top:22px}
 .biz-list li::before{content:"";position:absolute;left:2px;top:50%;width:7px;height:7px;margin-top:-3.5px;background:var(--blue)}
 
