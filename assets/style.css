@@ -436,7 +436,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(var(--hover-rgb),.05)}
 .growth-stat{padding-top:26px;border-top:1px solid rgba(var(--ink-rgb),.16)}
 .growth-stat-num{font:600 clamp(44px,6vw,72px)/1 var(--font-display);letter-spacing:-.03em;color:var(--blue)}
 .growth-stat-label{margin-top:14px;font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(var(--ink-rgb),.5)}
-.growth-chart{position:relative;min-height:260px}
+.growth-chart{position:relative;min-height:220px}
 .growth-chart svg{display:block;width:100%;overflow:visible}
 .growth-chart text{font:700 12px var(--font-mono);letter-spacing:.1em;fill:rgba(var(--ink-rgb),.5)}
 .growth-chart .g-grid{stroke:rgba(var(--ink-rgb),.12);stroke-width:1}

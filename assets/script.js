@@ -166,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var futureLabel = box.getAttribute('data-future-label') || '';
     var locale = box.getAttribute('data-locale') === 'cs' ? 'cs-CZ' : 'en-GB';
     var fmt = new Intl.NumberFormat(locale);
-    var yMax = 20000;
+    var yMax = 16000;   // top of the axis: just above the 2030 ambition (15,500)
 
     function el(name, attrs, parent) {
       var n = document.createElementNS(NS, name);
@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function draw() {
       var W = Math.max(box.clientWidth, 240);
-      var H = Math.round(Math.min(400, Math.max(260, W * 0.46)));
+      var H = Math.round(Math.min(320, Math.max(220, W * 0.37)));
       var L = W < 520 ? 44 : 56, R = 22, T = 30, B = 34;
       var iw = W - L - R, ih = H - T - B;
       var today = pts[pts.length - 1];
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var clipF = el('clipPath', { id: 'growth-clip-f' }, defs);
       el('rect', { 'class': 'g-clip g-clip-f', x: sx(today.x), y: 0, width: sx(x1) - sx(today.x) + R, height: H }, clipF);
 
-      [0, 5000, 10000, 15000, 20000].forEach(function (v) {
+      [0, 5000, 10000, 15000].forEach(function (v) {
         el('line', { 'class': v === 0 ? 'g-base' : 'g-grid', x1: L, x2: W - R, y1: sy(v), y2: sy(v) }, svg);
         var t = el('text', { x: L - 10, y: sy(v) + 4, 'text-anchor': 'end' }, svg);
         t.textContent = v === 0 ? '0' : fmt.format(v);
