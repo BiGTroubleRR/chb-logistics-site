@@ -540,14 +540,14 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .photo-block.frame{display:block}
 
 .timeline{background:var(--ink);padding:88px 44px}
-.timeline-grid{--tl-dur:2.6s;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:56px}
+.timeline-grid{--tl-dur:2.6s;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-top:56px}
 /* the progress track: a grey rail and a purple fill that runs from the first milestone up to today */
-.timeline-grid::before{content:"";position:absolute;left:0;right:25%;top:12px;height:2px;background:rgba(255,255,255,.16)}
+.timeline-grid::before{content:"";position:absolute;left:0;right:20%;top:12px;height:2px;background:rgba(255,255,255,.16)}
 .timeline-grid::after{content:"";position:absolute;left:0;top:12px;height:2px;width:0;background:linear-gradient(90deg,var(--blue-accent),#cdc3ff);transition:width var(--tl-dur) cubic-bezier(.45,.05,.25,1)}
-.timeline-grid.is-in::after{width:75%}
+.timeline-grid.is-in::after{width:80%}
 .timeline-item{position:relative;padding:0 18px 0 0}
 .timeline-item::before{content:"";position:absolute;left:0;top:-51px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.35);transition:background-color .3s ease,border-color .3s ease}
-.timeline-item:nth-child(1){--i:0}.timeline-item:nth-child(2){--i:1}.timeline-item:nth-child(3){--i:2}.timeline-item:nth-child(4){--i:3}
+.timeline-item:nth-child(1){--i:0}.timeline-item:nth-child(2){--i:1}.timeline-item:nth-child(3){--i:2}.timeline-item:nth-child(4){--i:3}.timeline-item:nth-child(5){--i:4}
 .timeline-item p + h3{margin-top:22px}
 .timeline-grid.is-in .timeline-item::before{background:var(--blue-accent);border-color:var(--blue-accent);transition-delay:calc(var(--i) * var(--tl-dur) * .25)}
 .timeline-item--today::before{width:18px;height:18px;top:-53px;left:-2px}
@@ -621,6 +621,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .detail-banner{max-width:1440px;margin-top:80px}
 .detail-banner img{height:clamp(200px,27vw,400px)}
 .banner-raillex-train img{object-position:center 46%}
+.banner-trucks-row img{object-position:center 58%}
 .banner-warehouse-aisle img{object-position:center 60%}
 .banner-dock-forwarding-wide img{object-position:center 55%}
 /* Zigzag rows: each text block sits beside its own photo, sides alternate */
