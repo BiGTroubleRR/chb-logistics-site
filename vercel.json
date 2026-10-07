@@ -1,5 +1,7 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/cs/index.html", "permanent": false }
+    { "source": "/", "destination": "/cs/index.html", "permanent": false },
+    { "source": "/nxt", "destination": "/nxt/hu/index.html", "permanent": false },
+    { "source": "/hu", "destination": "/nxt/hu/index.html", "permanent": false }
   ]
 }
