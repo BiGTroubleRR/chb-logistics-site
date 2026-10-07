@@ -424,24 +424,25 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .growth-stat{padding-top:26px;border-top:1px solid rgba(14,17,22,.16)}
 .growth-stat-num{font:600 clamp(44px,6vw,72px)/1 var(--font-display);letter-spacing:-.03em;color:var(--blue)}
 .growth-stat-label{margin-top:14px;font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
-.growth-chart{position:relative;min-height:240px;touch-action:pan-y}
+.growth-chart{position:relative;min-height:260px}
 .growth-chart svg{display:block;width:100%;overflow:visible}
 .growth-chart text{font:700 12px var(--font-mono);letter-spacing:.1em;fill:rgba(14,17,22,.5)}
 .growth-chart .g-grid{stroke:rgba(14,17,22,.12);stroke-width:1}
 .growth-chart .g-base{stroke:rgba(14,17,22,.35);stroke-width:1}
 .growth-chart .g-line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.growth-chart .g-future{fill:none;stroke:var(--blue-accent);stroke-width:2.2;stroke-dasharray:7 6;stroke-linecap:round;opacity:.8}
+.growth-chart .g-today{stroke:var(--blue);stroke-width:1;stroke-dasharray:3 4}
+.growth-chart .g-label{fill:var(--blue);letter-spacing:.14em}
+.growth-chart .g-label-f{fill:var(--blue-accent)}
 .growth-chart .g-end{fill:var(--blue);stroke:#fff;stroke-width:2}
-.growth-chart .g-guide{stroke:var(--blue);stroke-width:1;stroke-dasharray:4 4;opacity:0}
-.growth-chart .g-dot{fill:#fff;stroke:var(--blue);stroke-width:2.5;opacity:0}
-.growth-chart.is-hover .g-guide,.growth-chart.is-hover .g-dot{opacity:1}
 .growth-chart .g-clip{transform:scaleX(0);transform-origin:left center;transform-box:fill-box;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.growth-chart .g-clip-f{transition:transform 1.2s cubic-bezier(.3,.6,.3,1) 1.6s}
 .growth-chart.is-in .g-clip{transform:scaleX(1)}
-.growth-chart .g-end{opacity:0;transition:opacity .4s ease 1.2s}
-.growth-chart.is-in .g-end{opacity:1}
-.growth-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;transform:translate(-50%,-110%);white-space:nowrap;
-  background:var(--blue);color:#fff;padding:8px 12px;font:700 12px var(--font-mono);letter-spacing:.08em;transition:opacity .15s ease}
-.growth-chart.is-hover .growth-tip{opacity:1}
-@media (prefers-reduced-motion:reduce){.growth-chart .g-clip{transform:none;transition:none}.growth-chart .g-end{opacity:1;transition:none}.growth-tip{transition:none}}
+.growth-chart .g-end,.growth-chart .g-today,.growth-chart .g-label-t{opacity:0;transition:opacity .4s ease 1.2s}
+.growth-chart .g-label-f{opacity:0;transition:opacity .5s ease 2.6s}
+.growth-chart.is-in .g-end,.growth-chart.is-in .g-label-t,.growth-chart.is-in .g-label-f{opacity:1}
+.growth-chart.is-in .g-today{opacity:.45}
+@media (prefers-reduced-motion:reduce){.growth-chart .g-clip,.growth-chart .g-clip-f{transform:none;transition:none}.growth-chart .g-end,.growth-chart .g-label-t,.growth-chart .g-label-f{opacity:1;transition:none}.growth-chart .g-today{opacity:.45;transition:none}}
 
 /* ---------- Drone films (autoplay, muted, looping; started by script.js when in view) ---------- */
 .film{background:var(--paper);padding:48px 44px;border-bottom:1px solid rgba(14,17,22,.12)}

@@ -147,20 +147,23 @@ document.addEventListener('DOMContentLoaded', function () {
     updateProgress();
   }
 
-  // Shipment growth chart: an area chart drawn as inline SVG (data in the data-points attribute, "year:value,...").
+  // Shipment growth chart: an area chart drawn as inline SVG. History in data-points ("year:value,..."), the faded
+  // "ambition" continuation in data-future. The last history point is "today".
   document.querySelectorAll('.growth-chart').forEach(function (box) {
     var NS = 'http://www.w3.org/2000/svg';
-    var pts = box.getAttribute('data-points').split(',').map(function (p) {
-      var a = p.split(':');
-      return { x: +a[0], y: +a[1] };
-    });
+    function parse(attr) {
+      return (box.getAttribute(attr) || '').split(',').filter(Boolean).map(function (p) {
+        var a = p.split(':');
+        return { x: +a[0], y: +a[1] };
+      });
+    }
+    var pts = parse('data-points');
+    var future = parse('data-future');
+    var todayLabel = box.getAttribute('data-today-label') || '';
+    var futureLabel = box.getAttribute('data-future-label') || '';
     var locale = box.getAttribute('data-locale') === 'cs' ? 'cs-CZ' : 'en-GB';
-    var approx = box.getAttribute('data-approx') || '';
-    var unit = box.getAttribute('data-unit') || '';
-    var lastLabel = box.getAttribute('data-last-label') || '';
-    var yMax = 15000;
     var fmt = new Intl.NumberFormat(locale);
-    var seen = false;
+    var yMax = 20000;
 
     function el(name, attrs, parent) {
       var n = document.createElementNS(NS, name);
@@ -190,39 +193,45 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function draw() {
       var W = Math.max(box.clientWidth, 240);
-      var H = Math.round(Math.min(380, Math.max(240, W * 0.42)));
-      var L = W < 520 ? 44 : 56, R = 18, T = 16, B = 34;
+      var H = Math.round(Math.min(400, Math.max(260, W * 0.46)));
+      var L = W < 520 ? 44 : 56, R = 22, T = 30, B = 34;
       var iw = W - L - R, ih = H - T - B;
-      var x0 = pts[0].x, x1 = pts[pts.length - 1].x;
+      var today = pts[pts.length - 1];
+      var x0 = pts[0].x, x1 = future.length ? future[future.length - 1].x : today.x;
       var sx = function (v) { return L + (v - x0) / (x1 - x0) * iw; };
       var sy = function (v) { return T + ih - v / yMax * ih; };
 
       box.querySelectorAll('svg').forEach(function (n) { n.remove(); });
-      var tip = box.querySelector('.growth-tip');
-      if (!tip) { tip = document.createElement('div'); tip.className = 'growth-tip'; box.appendChild(tip); }
-
       var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-hidden': 'true' });
-      box.insertBefore(svg, tip);
+      box.appendChild(svg);
+
       var defs = el('defs', {}, svg);
       var grad = el('linearGradient', { id: 'growth-grad', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
       el('stop', { offset: '0%', 'stop-color': '#7F6ACE', 'stop-opacity': '0.55' }, grad);
       el('stop', { offset: '100%', 'stop-color': '#7F6ACE', 'stop-opacity': '0.02' }, grad);
+      var gradF = el('linearGradient', { id: 'growth-grad-f', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      el('stop', { offset: '0%', 'stop-color': '#7F6ACE', 'stop-opacity': '0.14' }, gradF);
+      el('stop', { offset: '100%', 'stop-color': '#7F6ACE', 'stop-opacity': '0' }, gradF);
       var clip = el('clipPath', { id: 'growth-clip' }, defs);
-      el('rect', { 'class': 'g-clip', x: L - 4, y: 0, width: iw + R + 8, height: H }, clip);
+      el('rect', { 'class': 'g-clip', x: L - 4, y: 0, width: sx(today.x) - L + 8, height: H }, clip);
+      var clipF = el('clipPath', { id: 'growth-clip-f' }, defs);
+      el('rect', { 'class': 'g-clip g-clip-f', x: sx(today.x), y: 0, width: sx(x1) - sx(today.x) + R, height: H }, clipF);
 
-      [0, 5000, 10000, 15000].forEach(function (v) {
+      [0, 5000, 10000, 15000, 20000].forEach(function (v) {
         el('line', { 'class': v === 0 ? 'g-base' : 'g-grid', x1: L, x2: W - R, y1: sy(v), y2: sy(v) }, svg);
         var t = el('text', { x: L - 10, y: sy(v) + 4, 'text-anchor': 'end' }, svg);
         t.textContent = v === 0 ? '0' : fmt.format(v);
       });
 
-      var step = W < 520 ? (x1 - x0) : 6;
-      pts.forEach(function (p) {
-        var show = (p.x - x0) % step === 0 || p.x === x1;
-        if (p.x !== x1 && p.x !== x0 && (x1 - p.x) < 3 && W >= 520) show = false;
-        if (!show) return;
-        var t = el('text', { x: sx(p.x), y: H - 8, 'text-anchor': p.x === x0 ? 'start' : (p.x === x1 ? 'end' : 'middle') }, svg);
-        t.textContent = p.x;
+      var narrow = W < 520;
+      var ticks = [];
+      pts.forEach(function (p) { if ((p.x - x0) % 6 === 0 && !narrow && today.x - p.x >= 4) ticks.push(p.x); });
+      if (narrow) ticks.push(x0);
+      ticks.push(today.x);
+      if (future.length && !narrow) ticks.push(x1);   // on phones 2026 and 2030 would touch
+      ticks.forEach(function (v) {
+        var t = el('text', { x: sx(v), y: H - 8, 'text-anchor': v === x0 ? 'start' : (v === x1 && future.length ? 'end' : 'middle') }, svg);
+        t.textContent = v;
       });
 
       var P = pts.map(function (p) { return { x: sx(p.x), y: sy(p.y) }; });
@@ -230,29 +239,27 @@ document.addEventListener('DOMContentLoaded', function () {
       var g = el('g', { 'clip-path': 'url(#growth-clip)' }, svg);
       el('path', { d: line + ' L' + P[P.length - 1].x + ',' + sy(0) + ' L' + P[0].x + ',' + sy(0) + ' Z', fill: 'url(#growth-grad)' }, g);
       el('path', { 'class': 'g-line', d: line }, g);
-      el('circle', { 'class': 'g-end', cx: P[P.length - 1].x, cy: P[P.length - 1].y, r: 5 }, svg);
 
-      var guide = el('line', { 'class': 'g-guide', y1: T, y2: sy(0) }, svg);
-      var dot = el('circle', { 'class': 'g-dot', r: 5 }, svg);
-      var hit = el('rect', { x: L, y: 0, width: iw, height: H, fill: 'transparent' }, svg);
-
-      function show(e) {
-        var r = svg.getBoundingClientRect();
-        var px = e.clientX - r.left;
-        var best = 0;
-        P.forEach(function (q, i) { if (Math.abs(q.x - px) < Math.abs(P[best].x - px)) best = i; });
-        var p = pts[best];
-        guide.setAttribute('x1', P[best].x); guide.setAttribute('x2', P[best].x);
-        dot.setAttribute('cx', P[best].x); dot.setAttribute('cy', P[best].y);
-        var value = best === pts.length - 1 && lastLabel ? lastLabel : (approx ? approx + ' ' : '') + fmt.format(p.y);
-        tip.textContent = p.x + ' · ' + value + ' ' + unit;
-        tip.style.left = Math.min(Math.max(P[best].x, 70), W - 70) + 'px';
-        tip.style.top = P[best].y + 'px';
-        box.classList.add('is-hover');
+      if (future.length) {
+        var F = [P[P.length - 1]].concat(future.map(function (p) { return { x: sx(p.x), y: sy(p.y) }; }));
+        var fl = curve(F);
+        var gf = el('g', { 'clip-path': 'url(#growth-clip-f)' }, svg);
+        el('path', { d: fl + ' L' + F[F.length - 1].x + ',' + sy(0) + ' L' + F[0].x + ',' + sy(0) + ' Z', fill: 'url(#growth-grad-f)' }, gf);
+        el('path', { 'class': 'g-future', d: fl }, gf);
+        if (futureLabel) {
+          var fe = el('text', { 'class': 'g-label g-label-f', x: F[F.length - 1].x - 8, y: F[F.length - 1].y - 12, 'text-anchor': 'end' }, svg);
+          fe.textContent = futureLabel;
+        }
       }
-      hit.addEventListener('pointermove', show);
-      hit.addEventListener('pointerdown', show);
-      hit.addEventListener('pointerleave', function () { box.classList.remove('is-hover'); });
+
+      // today: a thin line down from its label to the axis, and the dot on the curve
+      var tx = sx(today.x);
+      el('line', { 'class': 'g-today', x1: tx, x2: tx, y1: T - 4, y2: sy(0) }, svg);
+      if (todayLabel) {
+        var tl = el('text', { 'class': 'g-label g-label-t', x: tx, y: T - 12, 'text-anchor': 'middle' }, svg);
+        tl.textContent = todayLabel;
+      }
+      el('circle', { 'class': 'g-end', cx: tx, cy: sy(today.y), r: 5 }, svg);
     }
 
     draw();
