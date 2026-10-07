@@ -540,24 +540,30 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .network-feature.frame{margin-bottom:68px}
 .photo-block.frame{display:block}
 
-.timeline{background:var(--ink);padding:88px 44px}
-.timeline-grid{--tl-dur:2.6s;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-top:56px}
-/* the progress track: a grey rail and a purple fill that runs from the first milestone up to today */
-.timeline-grid::before{content:"";position:absolute;left:0;right:20%;top:12px;height:2px;background:rgba(255,255,255,.16)}
-.timeline-grid::after{content:"";position:absolute;left:0;top:12px;height:2px;width:0;background:linear-gradient(90deg,var(--blue-accent),#cdc3ff);transition:width var(--tl-dur) cubic-bezier(.45,.05,.25,1)}
-.timeline-grid.is-in::after{width:80%}
-.timeline-item{position:relative;padding:0 18px 0 0}
-.timeline-item::before{content:"";position:absolute;left:0;top:-51px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.35);transition:background-color .3s ease,border-color .3s ease}
-.timeline-item:nth-child(1){--i:0}.timeline-item:nth-child(2){--i:1}.timeline-item:nth-child(3){--i:2}.timeline-item:nth-child(4){--i:3}.timeline-item:nth-child(5){--i:4}
+.timeline{background:var(--ink);padding:88px 44px;overflow-x:clip;--tl-gutter:44px}
+/* One coordinate system: every milestone draws its own dot and its own piece of the line from the same centre point
+   (--tl-cx / --tl-cy inside the item), so line, dots and beam stay aligned at any width. */
+.timeline-grid{--tl-dur:2.6s;--tl-cx:50%;--tl-cy:-42px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-top:56px}
+.timeline-item{position:relative;padding:0 10px;text-align:center}
+.timeline-item:nth-child(1){--i:0;--seg-a:#7F6ACE;--seg-b:#9380DA}
+.timeline-item:nth-child(2){--i:1;--seg-a:#9380DA;--seg-b:#A697E7}
+.timeline-item:nth-child(3){--i:2;--seg-a:#A697E7;--seg-b:#BAADF3}
+.timeline-item:nth-child(4){--i:3;--seg-a:#BAADF3;--seg-b:#CDC3FF}
+.timeline-item:nth-child(5){--i:4}
+/* the dot, centred on the item's centre point */
+.timeline-item::before{content:"";position:absolute;z-index:2;box-sizing:border-box;width:16px;height:16px;left:calc(var(--tl-cx) - 8px);top:calc(var(--tl-cy) - 8px);border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.35);transition:background-color .3s ease,border-color .3s ease}
+/* the line: from this dot's centre to the next dot's centre (grey track, purple fill that runs in as the dots light up) */
+.timeline-item:not(:last-child)::after{content:"";position:absolute;z-index:1;left:var(--tl-cx);top:calc(var(--tl-cy) - 1px);width:100%;height:2px;background-image:linear-gradient(90deg,var(--seg-a),var(--seg-b)),linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16));background-size:0% 100%,100% 100%;background-repeat:no-repeat;transition:background-size calc(var(--tl-dur) * .25) linear calc(var(--i) * var(--tl-dur) * .25)}
+.timeline-grid.is-in .timeline-item:not(:last-child)::after{background-size:100% 100%,100% 100%}
 .timeline-item p + h3{margin-top:22px}
 .timeline-grid.is-in .timeline-item::before{background:var(--blue-accent);border-color:var(--blue-accent);transition-delay:calc(var(--i) * var(--tl-dur) * .25)}
-.timeline-item--today::before{width:18px;height:18px;top:-53px;left:-2px}
+.timeline-item--today::before{width:20px;height:20px;left:calc(var(--tl-cx) - 10px);top:calc(var(--tl-cy) - 10px)}
 .timeline-item--today .timeline-year{color:#fff}
 .timeline-grid.is-in .timeline-item--today::before{animation:tlpulse 2.2s ease-out calc(var(--tl-dur) * .8 + .4s) 5}
 .timeline-item--today::after{
-  content:"";position:absolute;pointer-events:none;
-  left:9px;top:-114px;width:calc(100% - 9px);height:140px;
-  /* light stream leaving the Today node: thin at the node, widening symmetrically along a parabola, fading out */
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  left:var(--tl-cx);top:calc(var(--tl-cy) - 70px);width:calc(50% + var(--tl-gutter));height:140px;
+  /* light stream leaving the Today dot: thin at the dot centre, widening symmetrically along a parabola, fading out */
   clip-path:polygon(0.0% 50.00%,4.2% 49.92%,8.3% 49.66%,12.5% 49.24%,16.7% 48.65%,20.8% 47.89%,25.0% 46.96%,29.2% 45.87%,33.3% 44.60%,37.5% 43.17%,41.7% 41.57%,45.8% 39.80%,50.0% 37.86%,54.2% 35.75%,58.3% 33.47%,62.5% 31.03%,66.7% 28.41%,70.8% 25.63%,75.0% 22.68%,79.2% 19.56%,83.3% 16.27%,87.5% 12.81%,91.7% 9.19%,95.8% 5.39%,100.0% 1.43%,100.0% 98.57%,95.8% 94.61%,91.7% 90.81%,87.5% 87.19%,83.3% 83.73%,79.2% 80.44%,75.0% 77.32%,70.8% 74.37%,66.7% 71.59%,62.5% 68.97%,58.3% 66.53%,54.2% 64.25%,50.0% 62.14%,45.8% 60.20%,41.7% 58.43%,37.5% 56.83%,33.3% 55.40%,29.2% 54.13%,25.0% 53.04%,20.8% 52.11%,16.7% 51.35%,12.5% 50.76%,8.3% 50.34%,4.2% 50.08%,0.0% 50.00%);
   background:
     linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,0) 85%) 0 69px/100% 2px no-repeat,
@@ -567,9 +573,9 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 }
 .timeline-grid.is-in .timeline-item--today::after{transform:scaleX(1);opacity:1}
 @keyframes tlpulse{0%{box-shadow:0 0 0 0 rgba(127,106,206,.6)}100%{box-shadow:0 0 0 16px rgba(127,106,206,0)}}
-@media (prefers-reduced-motion:reduce){.timeline-grid::after,.timeline-item::before,.timeline-item--today::after{transition:none}.timeline-grid.is-in .timeline-item--today::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.timeline-item::before,.timeline-item::after{transition:none}.timeline-grid.is-in .timeline-item--today::before{animation:none}}
 .timeline-year{font:700 13px var(--font-mono);letter-spacing:.14em;color:var(--blue-accent);margin-bottom:20px}
-.timeline-item h3{margin:0 0 12px;font:600 clamp(20px,1.85vw,26px)/1.1 var(--font-display);letter-spacing:-.025em;color:#fff;overflow-wrap:break-word}
+.timeline-item h3{margin:0 0 12px;font:600 clamp(18px,1.85vw,26px)/1.1 var(--font-display);letter-spacing:-.025em;color:#fff;overflow-wrap:break-word}
 .timeline-item p{margin:0;font:400 15px/1.6 var(--font-display);color:rgba(255,255,255,.66)}
 
 .cta-band{background:var(--blue);padding:60px 44px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
@@ -715,18 +721,12 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .network-feature img{max-height:none}
   .overview-grid{grid-template-columns:1fr;gap:40px}
   .photo-block{height:300px}
-  .timeline-grid{grid-template-columns:1fr;padding:0 0 0 40px}
-  .timeline-grid::before{left:11px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
-  .timeline-grid::after{left:11px;top:6px;width:2px;height:0;transition:height var(--tl-dur) cubic-bezier(.45,.05,.25,1)}
-  .timeline-grid.is-in::after{width:2px;height:calc(100% - 12px)}
-  .timeline-item{padding:0 0 34px 0}
+  .timeline-grid{grid-template-columns:1fr;padding:0 0 0 40px;--tl-cx:-28px;--tl-cy:12px}
+  .timeline-item{padding:0 0 34px;text-align:left}
   .timeline-item:last-child{padding-bottom:0}
-  .timeline-item::before{left:-35px;top:3px}
-  .timeline-item--today::before{left:-37px;top:2px}
-  .timeline-grid::before{right:auto}
-  .timeline-item--today::after{left:-59px;top:calc(100% - 6px);width:60px;height:84px;clip-path:polygon(50.00% 0.0%,49.91% 4.2%,49.65% 8.3%,49.22% 12.5%,48.61% 16.7%,47.83% 20.8%,46.88% 25.0%,45.75% 29.2%,44.44% 33.3%,42.97% 37.5%,41.32% 41.7%,39.50% 45.8%,37.50% 50.0%,35.33% 54.2%,32.99% 58.3%,30.47% 62.5%,27.78% 66.7%,24.91% 70.8%,21.88% 75.0%,18.66% 79.2%,15.28% 83.3%,11.72% 87.5%,7.99% 91.7%,4.08% 95.8%,0.00% 100.0%,100.00% 100.0%,95.92% 95.8%,92.01% 91.7%,88.28% 87.5%,84.72% 83.3%,81.34% 79.2%,78.12% 75.0%,75.09% 70.8%,72.22% 66.7%,69.53% 62.5%,67.01% 58.3%,64.67% 54.2%,62.50% 50.0%,60.50% 45.8%,58.68% 41.7%,57.03% 37.5%,55.56% 33.3%,54.25% 29.2%,53.12% 25.0%,52.17% 20.8%,51.39% 16.7%,50.78% 12.5%,50.35% 8.3%,50.09% 4.2%,50.00% 0.0%);background:linear-gradient(180deg,rgba(205,195,255,.95),rgba(127,106,206,.3) 60%,rgba(127,106,206,0));transform:scaleY(0);transform-origin:top center}
+  .timeline-item:not(:last-child)::after{left:calc(var(--tl-cx) - 1px);top:var(--tl-cy);width:2px;height:100%;background-image:linear-gradient(180deg,var(--seg-a),var(--seg-b)),linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16));background-size:100% 0%,100% 100%}
+  .timeline-item--today::after{left:calc(var(--tl-cx) - 30px);top:var(--tl-cy);width:60px;height:84px;clip-path:polygon(50.00% 0.0%,49.91% 4.2%,49.65% 8.3%,49.22% 12.5%,48.61% 16.7%,47.83% 20.8%,46.88% 25.0%,45.75% 29.2%,44.44% 33.3%,42.97% 37.5%,41.32% 41.7%,39.50% 45.8%,37.50% 50.0%,35.33% 54.2%,32.99% 58.3%,30.47% 62.5%,27.78% 66.7%,24.91% 70.8%,21.88% 75.0%,18.66% 79.2%,15.28% 83.3%,11.72% 87.5%,7.99% 91.7%,4.08% 95.8%,0.00% 100.0%,100.00% 100.0%,95.92% 95.8%,92.01% 91.7%,88.28% 87.5%,84.72% 83.3%,81.34% 79.2%,78.12% 75.0%,75.09% 70.8%,72.22% 66.7%,69.53% 62.5%,67.01% 58.3%,64.67% 54.2%,62.50% 50.0%,60.50% 45.8%,58.68% 41.7%,57.03% 37.5%,55.56% 33.3%,54.25% 29.2%,53.12% 25.0%,52.17% 20.8%,51.39% 16.7%,50.78% 12.5%,50.35% 8.3%,50.09% 4.2%,50.00% 0.0%);background:linear-gradient(180deg,rgba(205,195,255,.95),rgba(127,106,206,.3) 60%,rgba(127,106,206,0));transform:scaleY(0);transform-origin:top center}
   .timeline-grid.is-in .timeline-item--today::after{transform:scaleY(1);opacity:1}
-  .timeline-grid.is-in .timeline-item::before{transition-delay:calc(var(--i) * var(--tl-dur) * .33)}
   .footer-top{flex-direction:column;gap:30px}
   .site-footer .logo{padding:12px 18px}
   .site-footer .logo img{height:46px}
