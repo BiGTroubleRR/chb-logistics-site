@@ -371,14 +371,13 @@ img{max-width:100%;display:block}
 
 .business{background:var(--paper);padding:80px 44px 24px}
 .biz-row{
-  display:grid;grid-template-columns:64px 300px 1fr 150px;gap:32px;align-items:start;
+  display:grid;grid-template-columns:300px 1fr 150px;gap:32px;align-items:start;
   padding:34px 20px 34px 0;border-top:1px solid rgba(var(--ink-rgb),.16);transition:background .18s;
 }
 .business .biz-row:last-child{border-bottom:1px solid rgba(var(--ink-rgb),.16)}
 .biz-row:hover{background:rgba(var(--hover-rgb),.05)}
 a.biz-row{color:inherit;text-decoration:none;cursor:pointer}
 a.biz-row:focus-visible{outline:none;background:rgba(var(--hover-rgb),.05)}
-.biz-num{font:700 13px var(--font-mono);letter-spacing:.14em;color:var(--blue);padding-top:7px}
 /* Business list photos: white frame, blue hatch peeking out behind and small corner brackets (same look as the framed photos) */
 .biz-photo{position:relative;isolation:isolate;box-sizing:border-box;width:210px;height:118px;padding:4px;background:#fff;box-shadow:0 8px 20px rgba(var(--ink-rgb),.18);display:flex;align-items:center;justify-content:center;text-align:center;margin-top:14px}
 .biz-photo::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:10px -9px -10px 9px;background:var(--hatch) 0 0/100% 100% no-repeat}
