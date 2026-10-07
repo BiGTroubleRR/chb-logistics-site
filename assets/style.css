@@ -417,17 +417,31 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .corridor-marker-sub{font:400 10.5px var(--font-mono);fill:rgba(14,17,22,.5);transition:fill .15s ease;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .corridor-marker:hover .corridor-marker-sub{fill:var(--blue)}
 
-/* ---------- Own fleet ---------- */
-.fleet{background:var(--paper);padding:80px 44px 88px;border-bottom:1px solid rgba(14,17,22,.12)}
-.fleet .section-head{margin-bottom:0}
-.fleet-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px}
-.fleet-stat{padding:26px 0 0;border-top:1px solid rgba(14,17,22,.16)}
-.fleet-stat + .fleet-stat{padding-left:32px;border-left:1px solid rgba(14,17,22,.16)}
-.fleet-stat-num{font:600 clamp(44px,6vw,72px)/1 var(--font-display);letter-spacing:-.03em;color:var(--blue)}
-.fleet-stat-label{margin-top:14px;font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
-.fleet-types{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:40px}
-.fleet-types span{font:700 13px var(--font-mono);letter-spacing:.14em;color:var(--ink);border:1px solid rgba(14,17,22,.22);padding:9px 14px}
-.fleet-types .fleet-types-label{border:0;padding:9px 6px 9px 0;color:rgba(14,17,22,.5)}
+/* ---------- Shipment growth chart ---------- */
+.growth{background:var(--paper);padding:80px 44px 88px;border-bottom:1px solid rgba(14,17,22,.12)}
+.growth .section-head{margin-bottom:0}
+.growth-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:end;margin-top:44px}
+.growth-stat{padding-top:26px;border-top:1px solid rgba(14,17,22,.16)}
+.growth-stat-num{font:600 clamp(44px,6vw,72px)/1 var(--font-display);letter-spacing:-.03em;color:var(--blue)}
+.growth-stat-label{margin-top:14px;font:700 13px var(--font-mono);letter-spacing:.14em;color:rgba(14,17,22,.5)}
+.growth-chart{position:relative;min-height:240px;touch-action:pan-y}
+.growth-chart svg{display:block;width:100%;overflow:visible}
+.growth-chart text{font:700 12px var(--font-mono);letter-spacing:.1em;fill:rgba(14,17,22,.5)}
+.growth-chart .g-grid{stroke:rgba(14,17,22,.12);stroke-width:1}
+.growth-chart .g-base{stroke:rgba(14,17,22,.35);stroke-width:1}
+.growth-chart .g-line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.growth-chart .g-end{fill:var(--blue);stroke:#fff;stroke-width:2}
+.growth-chart .g-guide{stroke:var(--blue);stroke-width:1;stroke-dasharray:4 4;opacity:0}
+.growth-chart .g-dot{fill:#fff;stroke:var(--blue);stroke-width:2.5;opacity:0}
+.growth-chart.is-hover .g-guide,.growth-chart.is-hover .g-dot{opacity:1}
+.growth-chart .g-clip{transform:scaleX(0);transform-origin:left center;transform-box:fill-box;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.growth-chart.is-in .g-clip{transform:scaleX(1)}
+.growth-chart .g-end{opacity:0;transition:opacity .4s ease 1.2s}
+.growth-chart.is-in .g-end{opacity:1}
+.growth-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;transform:translate(-50%,-110%);white-space:nowrap;
+  background:var(--blue);color:#fff;padding:8px 12px;font:700 12px var(--font-mono);letter-spacing:.08em;transition:opacity .15s ease}
+.growth-chart.is-hover .growth-tip{opacity:1}
+@media (prefers-reduced-motion:reduce){.growth-chart .g-clip{transform:none;transition:none}.growth-chart .g-end{opacity:1;transition:none}.growth-tip{transition:none}}
 
 /* ---------- Drone films (autoplay, muted, looping; started by script.js when in view) ---------- */
 .film{background:var(--paper);padding:48px 44px;border-bottom:1px solid rgba(14,17,22,.12)}
@@ -628,7 +642,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
    so nothing flashes visible first. If the script never runs, everything appears after 4 s. */
 .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact){opacity:0;transform:translateY(18px)}
 .js .hero-photo{opacity:0}
-.js :is(.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats){opacity:0;transform:translateY(24px)}
+.js :is(.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid){opacity:0;transform:translateY(24px)}
 .js .biz-row{opacity:0;transform:translateX(-24px)}
 .js .service-block{opacity:0;transform:translateY(20px)}
 .js .timeline-item > *{opacity:0;transform:translateY(20px)}
@@ -645,12 +659,12 @@ a.biz-row:focus-visible{outline:none;background:rgba(11,74,158,.05)}
 .js .corridor-map.is-in .corridor-line path{transition:opacity .5s ease-out calc(var(--k,0) * .05s)}
 .js .corridor-map.is-in .corridor-marker{transition:opacity .35s ease-out calc(.25s + var(--k,0) * .06s)}
 html.js:not(.js-ready) .film::before{animation:rvfade .01s 4s forwards}
-html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
+html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
 @keyframes rvfallback{to{opacity:1;transform:none}}
 @keyframes rvfade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .js .film::before{opacity:1}
-  .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.fleet-stats,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
+  .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
   .js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:1}
 }
 
@@ -682,7 +696,7 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .fact-table > div.label{padding-bottom:0}
   .fact-table > div:not(.label){padding-top:6px}
   .fact-table > div:not(.label):nth-child(n+3){border-top:0}
-  .business,.contact,.corridor,.fleet,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
+  .business,.contact,.corridor,.growth,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
   .biz-row{grid-template-columns:1fr;gap:14px}
   .biz-photo{width:100%}
   .biz-more{justify-self:start}
@@ -691,10 +705,9 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .hero-fact::after{display:none}
   .contact-grid{grid-template-columns:1fr;gap:40px}
   .corridor-grid{grid-template-columns:1fr;gap:32px}
-  .fleet-stats{grid-template-columns:1fr;margin-top:32px}
+  .growth-grid{grid-template-columns:1fr;gap:28px;margin-top:32px}
   .film-video{aspect-ratio:16/9}
   .film::before{background-image:url("film-hatch-mobile.svg")}
-  .fleet-stat,.fleet-stat + .fleet-stat{padding:22px 0;border-left:0}
   .corridor-text{max-width:none}
   .network-grid{grid-template-columns:1fr;gap:44px}
   .network-feature img{max-height:none}

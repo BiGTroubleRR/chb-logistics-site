@@ -147,6 +147,131 @@ document.addEventListener('DOMContentLoaded', function () {
     updateProgress();
   }
 
+  // Shipment growth chart: an area chart drawn as inline SVG (data in the data-points attribute, "year:value,...").
+  document.querySelectorAll('.growth-chart').forEach(function (box) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var pts = box.getAttribute('data-points').split(',').map(function (p) {
+      var a = p.split(':');
+      return { x: +a[0], y: +a[1] };
+    });
+    var locale = box.getAttribute('data-locale') === 'cs' ? 'cs-CZ' : 'en-GB';
+    var approx = box.getAttribute('data-approx') || '';
+    var unit = box.getAttribute('data-unit') || '';
+    var lastLabel = box.getAttribute('data-last-label') || '';
+    var yMax = 15000;
+    var fmt = new Intl.NumberFormat(locale);
+    var seen = false;
+
+    function el(name, attrs, parent) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+
+    // smooth curve through the points that never overshoots (monotone cubic)
+    function curve(P) {
+      var n = P.length, d = [], m = [], i;
+      for (i = 0; i < n - 1; i++) d[i] = (P[i + 1].y - P[i].y) / (P[i + 1].x - P[i].x);
+      m[0] = d[0]; m[n - 1] = d[n - 2];
+      for (i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+      for (i = 0; i < n - 1; i++) {
+        if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+        var a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b;
+        if (h > 9) { var t = 3 / Math.sqrt(h); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+      }
+      var path = 'M' + P[0].x + ',' + P[0].y;
+      for (i = 0; i < n - 1; i++) {
+        var dx = (P[i + 1].x - P[i].x) / 3;
+        path += ' C' + (P[i].x + dx) + ',' + (P[i].y + m[i] * dx) + ' ' + (P[i + 1].x - dx) + ',' + (P[i + 1].y - m[i + 1] * dx) + ' ' + P[i + 1].x + ',' + P[i + 1].y;
+      }
+      return path;
+    }
+
+    function draw() {
+      var W = Math.max(box.clientWidth, 240);
+      var H = Math.round(Math.min(380, Math.max(240, W * 0.42)));
+      var L = W < 520 ? 44 : 56, R = 18, T = 16, B = 34;
+      var iw = W - L - R, ih = H - T - B;
+      var x0 = pts[0].x, x1 = pts[pts.length - 1].x;
+      var sx = function (v) { return L + (v - x0) / (x1 - x0) * iw; };
+      var sy = function (v) { return T + ih - v / yMax * ih; };
+
+      box.querySelectorAll('svg').forEach(function (n) { n.remove(); });
+      var tip = box.querySelector('.growth-tip');
+      if (!tip) { tip = document.createElement('div'); tip.className = 'growth-tip'; box.appendChild(tip); }
+
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-hidden': 'true' });
+      box.insertBefore(svg, tip);
+      var defs = el('defs', {}, svg);
+      var grad = el('linearGradient', { id: 'growth-grad', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      el('stop', { offset: '0%', 'stop-color': '#7F6ACE', 'stop-opacity': '0.55' }, grad);
+      el('stop', { offset: '100%', 'stop-color': '#7F6ACE', 'stop-opacity': '0.02' }, grad);
+      var clip = el('clipPath', { id: 'growth-clip' }, defs);
+      el('rect', { 'class': 'g-clip', x: L - 4, y: 0, width: iw + R + 8, height: H }, clip);
+
+      [0, 5000, 10000, 15000].forEach(function (v) {
+        el('line', { 'class': v === 0 ? 'g-base' : 'g-grid', x1: L, x2: W - R, y1: sy(v), y2: sy(v) }, svg);
+        var t = el('text', { x: L - 10, y: sy(v) + 4, 'text-anchor': 'end' }, svg);
+        t.textContent = v === 0 ? '0' : fmt.format(v);
+      });
+
+      var step = W < 520 ? (x1 - x0) : 6;
+      pts.forEach(function (p) {
+        var show = (p.x - x0) % step === 0 || p.x === x1;
+        if (p.x !== x1 && p.x !== x0 && (x1 - p.x) < 3 && W >= 520) show = false;
+        if (!show) return;
+        var t = el('text', { x: sx(p.x), y: H - 8, 'text-anchor': p.x === x0 ? 'start' : (p.x === x1 ? 'end' : 'middle') }, svg);
+        t.textContent = p.x;
+      });
+
+      var P = pts.map(function (p) { return { x: sx(p.x), y: sy(p.y) }; });
+      var line = curve(P);
+      var g = el('g', { 'clip-path': 'url(#growth-clip)' }, svg);
+      el('path', { d: line + ' L' + P[P.length - 1].x + ',' + sy(0) + ' L' + P[0].x + ',' + sy(0) + ' Z', fill: 'url(#growth-grad)' }, g);
+      el('path', { 'class': 'g-line', d: line }, g);
+      el('circle', { 'class': 'g-end', cx: P[P.length - 1].x, cy: P[P.length - 1].y, r: 5 }, svg);
+
+      var guide = el('line', { 'class': 'g-guide', y1: T, y2: sy(0) }, svg);
+      var dot = el('circle', { 'class': 'g-dot', r: 5 }, svg);
+      var hit = el('rect', { x: L, y: 0, width: iw, height: H, fill: 'transparent' }, svg);
+
+      function show(e) {
+        var r = svg.getBoundingClientRect();
+        var px = e.clientX - r.left;
+        var best = 0;
+        P.forEach(function (q, i) { if (Math.abs(q.x - px) < Math.abs(P[best].x - px)) best = i; });
+        var p = pts[best];
+        guide.setAttribute('x1', P[best].x); guide.setAttribute('x2', P[best].x);
+        dot.setAttribute('cx', P[best].x); dot.setAttribute('cy', P[best].y);
+        var value = best === pts.length - 1 && lastLabel ? lastLabel : (approx ? approx + ' ' : '') + fmt.format(p.y);
+        tip.textContent = p.x + ' · ' + value + ' ' + unit;
+        tip.style.left = Math.min(Math.max(P[best].x, 70), W - 70) + 'px';
+        tip.style.top = P[best].y + 'px';
+        box.classList.add('is-hover');
+      }
+      hit.addEventListener('pointermove', show);
+      hit.addEventListener('pointerdown', show);
+      hit.addEventListener('pointerleave', function () { box.classList.remove('is-hover'); });
+    }
+
+    draw();
+    var lastW = box.clientWidth;
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () {
+        if (Math.abs(box.clientWidth - lastW) > 1) { lastW = box.clientWidth; draw(); }
+      }).observe(box);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { box.classList.add('is-in'); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(box);
+    } else {
+      box.classList.add('is-in');
+    }
+  });
+
   // Everything below only adds the entrance/scroll animations; the CSS keeps those targets hidden
   // until .is-in is added, so nothing flashes visible first (and nothing depends on an external library).
   document.documentElement.classList.add('js-ready');
@@ -224,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ---------- Scroll-triggered reveals below the fold ----------
-  document.querySelectorAll('.contact-grid, .cta-band, .overview-grid, .footer-top, .network-grid, .fleet-stats').forEach(function (el) {
+  document.querySelectorAll('.contact-grid, .cta-band, .overview-grid, .footer-top, .network-grid, .growth-grid').forEach(function (el) {
     whenVisible(el, function () { show(el, 0); });
   });
 
