@@ -591,7 +591,9 @@ a.biz-row:focus-visible{outline:none;background:rgba(var(--hover-rgb),.05)}
 .timeline-item p{margin:0;font:400 15px/1.6 var(--font-display);color:rgba(255,255,255,.66)}
 
 .cta-band{background:var(--blue);padding:60px 44px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.cta-band p{margin:0;max-width:620px;font:600 clamp(22px,3.5vw,34px)/1.2 var(--font-display);letter-spacing:-.03em;color:#fff}
+/* the question box takes all the width the button leaves free; the font scales so the longest question (about 28em wide)
+   fits on one line from roughly 1100px up, and keeps growing on very wide screens */
+.cta-band p{margin:0;flex:1 1 560px;min-width:0;font:600 clamp(22px,calc((100vw - 380px) / 29),60px)/1.2 var(--font-display);letter-spacing:-.03em;color:#fff}
 /* Typewriter: every question sits in the same grid cell (invisible, only to size the box by the longest one),
    the typed text is layered on top, so the band and the button never change height while it types. */
 .cta-type{display:grid}
@@ -717,6 +719,7 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .fact-table > div:not(.label){padding-top:6px}
   .fact-table > div:not(.label):nth-child(n+3){border-top:0}
   .business,.contact,.corridor,.growth,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
+  .cta-band p{flex-basis:100%;font-size:clamp(22px,calc((100vw - 40px) / 29),34px)}
   .biz-row{grid-template-columns:1fr;gap:14px}
   .biz-photo{width:100%}
   .biz-more{justify-self:start}
