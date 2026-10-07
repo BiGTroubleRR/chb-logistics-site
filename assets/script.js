@@ -73,10 +73,13 @@ document.addEventListener('DOMContentLoaded', function () {
   // already written and addressed to the company, so they only have to press Send.
   var form = document.querySelector('.contact-form');
   if (form) {
-    var MAIL_TO = 'info@chb-prague.com';
+    // Address and company name come from the form (data-mailto / data-site), so every site in the group can reuse this.
+    var MAIL_TO = form.getAttribute('data-mailto') || 'info@chb-prague.com';
+    var SITE = form.getAttribute('data-site') || 'CHB Logistics';
     var mailText = {
-      cs: { subject: 'Zpráva z webu CHB Logistics', name: 'Jméno', email: 'E-mail', message: 'Zpráva' },
-      en: { subject: 'Message from the CHB Logistics website', name: 'Name', email: 'Email', message: 'Message' }
+      cs: { subject: 'Zpráva z webu ' + SITE, name: 'Jméno', email: 'E-mail', message: 'Zpráva' },
+      en: { subject: 'Message from the ' + SITE + ' website', name: 'Name', email: 'Email', message: 'Message' },
+      hu: { subject: 'Üzenet a(z) ' + SITE + ' weboldalról', name: 'Név', email: 'E-mail', message: 'Üzenet' }
     };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
