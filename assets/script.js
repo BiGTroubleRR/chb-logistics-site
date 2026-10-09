@@ -51,9 +51,20 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var mobileNav = document.querySelector('.nav-mobile');
   if (toggle && mobileNav) {
-    toggle.addEventListener('click', function () {
-      var open = mobileNav.classList.toggle('is-open');
+    // open / close in one place; the button label follows the state, Esc closes the menu and returns focus to the button
+    var closeLabels = { cs: 'Zavřít menu', en: 'Close menu', hu: 'Menü bezárása' };
+    var openLabel = toggle.getAttribute('aria-label');
+    var closeLabel = closeLabels[document.documentElement.lang] || closeLabels.en;
+    if (!mobileNav.id) mobileNav.id = 'nav-mobile';
+    toggle.setAttribute('aria-controls', mobileNav.id);
+    var setMenu = function (open) {
+      mobileNav.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? closeLabel : openLabel);
+    };
+    toggle.addEventListener('click', function () { setMenu(!mobileNav.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileNav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
     });
     // menu items arrive one after another when opening and leave in reverse order when closing (delays set in CSS)
     var menuItems = mobileNav.querySelectorAll(':scope > ul > li, :scope > .nav-mobile-foot');
@@ -62,10 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
       el.style.setProperty('--r', menuItems.length - 1 - i);
     });
     mobileNav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        mobileNav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', function () { setMenu(false); });
     });
   }
 
