@@ -1,0 +1,16 @@
+{
+  "name": "CHB Logistics",
+  "short_name": "CHB",
+  "start_url": "/cs/index.html",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#29176F",
+  "icons": [
+    {
+      "src": "/assets/favicon-chb.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
