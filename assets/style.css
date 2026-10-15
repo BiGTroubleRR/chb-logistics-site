@@ -795,3 +795,7 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
 .skip-link{position:fixed;left:12px;top:-60px;z-index:100;padding:12px 18px;background:var(--blue);color:#fff;font:600 14px var(--font-display);text-decoration:none;transition:top .15s ease}
 .skip-link:focus{top:12px;outline:2px solid #fff;outline-offset:2px}
 @media (max-width:350px){.hero-title{font-size:38px}.detail-title,.page-title{font-size:30px}}
+
+/* LogimeAll: the wordmark is much wider than the other logos, so it is drawn a little smaller */
+html.theme-bw .logo img{height:calc(var(--logo-h) * .58)}
+html.theme-bw .site-footer .logo img{height:36px}
