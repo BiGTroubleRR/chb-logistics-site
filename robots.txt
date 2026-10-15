@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chb-logistics-site.vercel.app/sitemap.xml
+Sitemap: https://www.chb-prague.com/sitemap.xml
