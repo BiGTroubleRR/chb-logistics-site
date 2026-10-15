@@ -79,7 +79,7 @@
     },
     {
       "source": "/location",
-      "destination": "/en#contact",
+      "destination": "/en",
       "permanent": true
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "source": "/cs/location",
-      "destination": "/cs#kontakt",
+      "destination": "/cs",
       "permanent": true
     },
     {
@@ -141,6 +141,36 @@
       "source": "/cs/blank-1",
       "destination": "/cs",
       "permanent": true
+    },
+    {
+      "source": "/jobs",
+      "destination": "/en",
+      "permanent": false
+    },
+    {
+      "source": "/cs/jobs",
+      "destination": "/cs",
+      "permanent": false
+    },
+    {
+      "source": "/lokace",
+      "destination": "/cs",
+      "permanent": false
+    },
+    {
+      "source": "/cs/lokace",
+      "destination": "/cs",
+      "permanent": false
+    },
+    {
+      "source": "/copy-of-partners",
+      "destination": "/en/company-overview",
+      "permanent": false
+    },
+    {
+      "source": "/cs/copy-of-partners",
+      "destination": "/cs/company-overview",
+      "permanent": false
     }
   ],
   "headers": [
