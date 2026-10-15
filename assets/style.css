@@ -73,21 +73,21 @@ img{max-width:100%;display:block}
 .nav-link:hover{border-color:var(--blue);color:var(--blue)}
 .nav-link.is-current{color:var(--blue);border-color:var(--blue)}
 /* "About us": same hover animation as the language switcher (diagonal fill, label flip, corner brackets) */
-.nav-link[href$="company-overview.html"]{
+.nav-link[href$="/company-overview"]{
   --btn-fg:var(--blue);--btn-bg:#fff;
   position:relative;isolation:isolate;display:inline-block;
   padding:9px 14px;margin:-9px -14px;border-bottom:0;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;text-decoration-color:transparent;
   transition:color .2s ease .15s,text-decoration-color .2s ease .15s;
 }
-.nav-link[href$="company-overview.html"].is-current{text-decoration-color:var(--blue)}
-.nav-link[href$="company-overview.html"]::after{
+.nav-link[href$="/company-overview"].is-current{text-decoration-color:var(--blue)}
+.nav-link[href$="/company-overview"]::after{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:var(--btn-fg);
   clip-path:polygon(-1% 0%,-1% 0%,-100% 100%,-1% 100%);
   transition:clip-path .4s cubic-bezier(.25,0,0,1);
 }
-.nav-link[href$="company-overview.html"]::before{
+.nav-link[href$="/company-overview"]::before{
   content:"";position:absolute;inset:4px;z-index:2;pointer-events:none;opacity:0;
   background-image:linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to right,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px)),linear-gradient(to bottom,var(--btn-fg) 8px,transparent 8px,transparent calc(100% - 8px),var(--btn-fg) calc(100% - 8px));
   background-size:100% 1px,100% 1px,1px 100%,1px 100%;
@@ -95,17 +95,17 @@ img{max-width:100%;display:block}
   background-repeat:no-repeat;
   transition:inset .25s cubic-bezier(.25,0,0,1),opacity .2s ease;
 }
-.nav-link[href$="company-overview.html"]:focus-visible{outline:none;color:var(--btn-bg);text-decoration-color:transparent}
-.nav-link[href$="company-overview.html"]:focus-visible::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
-.nav-link[href$="company-overview.html"]:focus-visible::before{inset:-3px;opacity:1}
+.nav-link[href$="/company-overview"]:focus-visible{outline:none;color:var(--btn-bg);text-decoration-color:transparent}
+.nav-link[href$="/company-overview"]:focus-visible::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+.nav-link[href$="/company-overview"]:focus-visible::before{inset:-3px;opacity:1}
 @media (hover:hover){
-  .nav-link[href$="company-overview.html"]:hover{color:var(--btn-bg);border-color:transparent;text-decoration-color:transparent}
-  .nav-link[href$="company-overview.html"]:hover::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
-  .nav-link[href$="company-overview.html"]:hover::before{inset:-3px;opacity:1}
+  .nav-link[href$="/company-overview"]:hover{color:var(--btn-bg);border-color:transparent;text-decoration-color:transparent}
+  .nav-link[href$="/company-overview"]:hover::after{clip-path:polygon(0% 0%,200% 0%,100% 100%,0% 100%)}
+  .nav-link[href$="/company-overview"]:hover::before{inset:-3px;opacity:1}
 }
-.nav-link[href$="company-overview.html"]:active::before{inset:3px;opacity:1;transition-duration:.12s}
+.nav-link[href$="/company-overview"]:active::before{inset:3px;opacity:1;transition-duration:.12s}
 @media (prefers-reduced-motion:reduce){
-  .nav-link[href$="company-overview.html"],.nav-link[href$="company-overview.html"]::before,.nav-link[href$="company-overview.html"]::after{transition:none}
+  .nav-link[href$="/company-overview"],.nav-link[href$="/company-overview"]::before,.nav-link[href$="/company-overview"]::after{transition:none}
 }
 
 .nav-item-dropdown{position:relative}

@@ -1,7 +1,7 @@
 {
   "name": "CHB Logistics",
   "short_name": "CHB",
-  "start_url": "/cs/index.html",
+  "start_url": "/cs",
   "display": "browser",
   "background_color": "#ffffff",
   "theme_color": "#29176F",
