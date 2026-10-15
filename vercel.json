@@ -14,6 +14,166 @@
       "source": "/logimeall",
       "destination": "/logimeall/en/index.html",
       "permanent": false
+    },
+    {
+      "source": "/about-5",
+      "destination": "/en/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/company-overview",
+      "destination": "/en/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-philosophy",
+      "destination": "/en/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/ceo-message",
+      "destination": "/en/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/certification",
+      "destination": "/en/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/transportation",
+      "destination": "/en/transportation.html",
+      "permanent": true
+    },
+    {
+      "source": "/road",
+      "destination": "/en/transportation.html",
+      "permanent": true
+    },
+    {
+      "source": "/copy-of-road",
+      "destination": "/en/transportation.html",
+      "permanent": true
+    },
+    {
+      "source": "/warehousing",
+      "destination": "/en/warehousing.html",
+      "permanent": true
+    },
+    {
+      "source": "/copy-of-warehousing",
+      "destination": "/en/warehousing.html",
+      "permanent": true
+    },
+    {
+      "source": "/forwarding",
+      "destination": "/en/forwarding.html",
+      "permanent": true
+    },
+    {
+      "source": "/manpower",
+      "destination": "/en/manpower.html",
+      "permanent": true
+    },
+    {
+      "source": "/location",
+      "destination": "/en/index.html#contact",
+      "permanent": true
+    },
+    {
+      "source": "/feedback",
+      "destination": "/en/index.html#contact",
+      "permanent": true
+    },
+    {
+      "source": "/blank-1",
+      "destination": "/en/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/about-5",
+      "destination": "/cs/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/company-overview",
+      "destination": "/cs/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/corporate-philosophy",
+      "destination": "/cs/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/ceo-message",
+      "destination": "/cs/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/certification",
+      "destination": "/cs/company-overview.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/transportation",
+      "destination": "/cs/transportation.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/road",
+      "destination": "/cs/transportation.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/copy-of-road",
+      "destination": "/cs/transportation.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/warehousing",
+      "destination": "/cs/warehousing.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/copy-of-warehousing",
+      "destination": "/cs/warehousing.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/forwarding",
+      "destination": "/cs/forwarding.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/manpower",
+      "destination": "/cs/manpower.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs/location",
+      "destination": "/cs/index.html#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/cs/feedback",
+      "destination": "/cs/index.html#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/cs/blank-1",
+      "destination": "/cs/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/cs",
+      "destination": "/cs/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/en/index.html",
+      "permanent": true
     }
   ],
   "headers": [
