@@ -1,4 +1,14 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // LinkedIn post: the embed is heavy (scripts, cookies), so it loads only when the visitor scrolls close to it.
+  var linkedinFrame = document.querySelector('iframe[data-src]');
+  if (linkedinFrame) {
+    var loadLinkedin = function () { linkedinFrame.src = linkedinFrame.getAttribute('data-src'); linkedinFrame.removeAttribute('data-src'); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, observer) {
+        if (entries[0].isIntersecting) { observer.disconnect(); loadLinkedin(); }
+      }, { rootMargin: '700px 0px' }).observe(linkedinFrame);
+    } else { loadLinkedin(); }
+  }
   // "X years on the market": derived from the founding month so it keeps itself current.
   document.querySelectorAll('[data-founded]').forEach(function (el) {
     var parts = el.getAttribute('data-founded').split('-');
