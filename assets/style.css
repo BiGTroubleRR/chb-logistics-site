@@ -811,3 +811,22 @@ html.theme-bw .site-footer .logo img{height:36px}
 /* the LinkedIn frame has no height of its own: measured 696px at 504px wide; on narrow screens LinkedIn wraps the text and stacks the layout, ~865px at 275px wide */
 .news-embed iframe{display:block;width:100%;border:0;background:#fff;height:calc(696px + max(0px,(504px - 100cqw)) * .9)}
 .hero-photo picture{display:block;width:100%;height:100%}
+.news-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.news-intro .section-head{margin-bottom:28px}
+@media (min-width:1000px){
+  .news-grid{grid-template-columns:minmax(0,1fr) minmax(0,516px);gap:72px;align-items:start}
+  .news-grid .news-embed{width:100%;justify-self:end}
+}
+
+/* ---------- Wide screens (1500px and up): detail pages fill the width instead of stopping at 1440px on the left ---------- */
+@media (min-width:1500px){
+  .detail-services,.detail-layout,.photo-pair,.detail-banner{max-width:2400px}
+  .detail-layout{grid-template-columns:minmax(0,1fr) min(46%,1000px)}
+  .detail-banner img{height:clamp(200px,27vw,640px)}
+  .service-block h2{font-size:clamp(32px,2vw,46px)}
+  .service-block p{font-size:clamp(17px,.9vw,22px);max-width:clamp(680px,38vw,980px)}
+  .biz-list li{font-size:clamp(15px,.8vw,19px)}
+  .service-copy .biz-list{max-width:clamp(520px,28vw,720px)}
+}
+/* images carry width/height attributes (to avoid layout shift); keep their height automatic unless a rule sets it */
+img{height:auto}
