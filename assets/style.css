@@ -805,5 +805,6 @@ html.theme-bw .site-footer .logo img{height:36px}
 .news{background:var(--paper);padding:80px 44px 88px}
 @media (max-width:960px){.news{padding-left:20px;padding-right:20px}}
 .news-embed{max-width:516px;container-type:inline-size}
+.news-embed::before{display:none}
 /* the LinkedIn frame has no height of its own: measured 696px at 504px wide; on narrow screens LinkedIn wraps the text and stacks the layout, ~865px at 275px wide */
 .news-embed iframe{display:block;width:100%;border:0;background:#fff;height:calc(696px + max(0px,(504px - 100cqw)) * .9)}
