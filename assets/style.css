@@ -844,3 +844,4 @@ img{height:auto}
 .network-card--award{grid-column:1 / -1;justify-self:center;width:min(100%,560px);scroll-margin-top:120px}
 .network-card--award .award-link{display:block}
 .network-card--award img{aspect-ratio:3/4;object-fit:contain;background:#fff}
+.ticker-link--award{font-weight:700}
