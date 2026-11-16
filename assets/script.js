@@ -377,7 +377,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ---------- Scroll-triggered reveals below the fold ----------
-  document.querySelectorAll('.contact-grid, .cta-band, .overview-grid, .footer-top, .network-grid, .growth-grid').forEach(function (el) {
+  document.querySelectorAll('.contact-grid, .cta-band, .award-band, .overview-grid, .footer-top, .network-grid, .growth-grid').forEach(function (el) {
     whenVisible(el, function () { show(el, 0); });
   });
 

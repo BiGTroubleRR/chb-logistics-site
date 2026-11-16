@@ -668,7 +668,7 @@ a.biz-row:focus-visible{outline:none;background:rgba(var(--hover-rgb),.05)}
    so nothing flashes visible first. If the script never runs, everything appears after 4 s. */
 .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact){opacity:0;transform:translateY(18px)}
 .js .hero-photo{opacity:0}
-.js :is(.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid){opacity:0;transform:translateY(24px)}
+.js :is(.contact-grid,.cta-band,.award-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid){opacity:0;transform:translateY(24px)}
 .js .biz-row{opacity:0;transform:translateX(-24px)}
 .js .service-block{opacity:0;transform:translateY(20px)}
 .js .timeline-item > *{opacity:0;transform:translateY(20px)}
@@ -685,12 +685,12 @@ a.biz-row:focus-visible{outline:none;background:rgba(var(--hover-rgb),.05)}
 .js .corridor-map.is-in .corridor-line path{transition:opacity .5s ease-out calc(var(--k,0) * .05s)}
 .js .corridor-map.is-in .corridor-marker{transition:opacity .35s ease-out calc(.25s + var(--k,0) * .06s)}
 html.js:not(.js-ready) .film::before{animation:rvfade .01s 4s forwards}
-html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
+html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.award-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid,.biz-row,.service-block,.timeline-item > *){animation:rvfallback .01s 4s forwards}
 @keyframes rvfallback{to{opacity:1;transform:none}}
 @keyframes rvfade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .js .film::before{opacity:1}
-  .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
+  .js :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-eyebrow,.detail-title,.page-title,.hero-fact,.hero-photo,.contact-grid,.cta-band,.award-band,.overview-grid,.footer-top,.film-video,.network-grid,.growth-grid,.biz-row,.service-block,.timeline-item > *){opacity:1;transform:none}
   .js .corridor-map:not(.is-in) :is(.corridor-line path,.corridor-marker){opacity:1}
 }
 
@@ -722,7 +722,7 @@ html.js:not(.js-ready) :is(.motto,.hero-title,.hero-sub,.hero-actions,.detail-ey
   .fact-table > div.label{padding-bottom:0}
   .fact-table > div:not(.label){padding-top:6px}
   .fact-table > div:not(.label):nth-child(n+3){border-top:0}
-  .business,.news,.contact,.corridor,.growth,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.detail-body{padding-left:20px;padding-right:20px}
+  .business,.news,.contact,.corridor,.growth,.film,.network,.site-footer,.page-hero,.timeline,.cta-band,.award-band,.detail-body{padding-left:20px;padding-right:20px}
   .cta-band p{flex-basis:100%;font-size:clamp(22px,calc((100vw - 40px) / 29),34px)}
   .biz-row{grid-template-columns:1fr;gap:14px}
   .biz-photo{width:min(100%,380px);height:auto;aspect-ratio:3/2} /* keep a normal photo shape instead of a full-width 118px strip */
@@ -836,3 +836,11 @@ html.theme-bw .site-footer .logo img{height:36px}
 }
 /* images carry width/height attributes (to avoid layout shift); keep their height automatic unless a rule sets it */
 img{height:auto}
+/* Český lídr 2026: banner band under the home hero, diploma card in the About gallery */
+.award-band{background:#0064AF}
+.award-band a{display:block}
+.award-band img{display:block;width:100%;max-width:1500px;height:auto;margin:0 auto}
+@media (max-width:700px){.award-band img{aspect-ratio:960/381}}
+.network-card--award{grid-column:1 / -1;justify-self:center;width:min(100%,560px);scroll-margin-top:120px}
+.network-card--award .award-link{display:block}
+.network-card--award img{aspect-ratio:3/4;object-fit:contain;background:#fff}
