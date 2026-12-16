@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var data = Object.fromEntries(new FormData(form).entries());
       if (note) note.classList.remove('is-success', 'is-error');
 
-      if (!data.company) { // hidden spam-trap field stays empty for real visitors; bots get no email opened
+      if (!data.xq_trap) { // hidden spam-trap field stays empty for real visitors; bots get no email opened
         var t = mailText[data.lang] || mailText.cs;
         var fullName = (data.fname + ' ' + data.lname).trim();
         var body = t.name + ': ' + fullName + '\n' + t.email + ': ' + data.email + '\n\n' + t.message + ':\n' + data.message;
@@ -117,6 +117,20 @@ document.addEventListener('DOMContentLoaded', function () {
       if (note) {
         note.textContent = note.getAttribute('data-success');
         note.classList.add('is-success');
+        // Fallback for visitors without a mail program: a button that copies the address.
+        if (!form.querySelector('.copy-mail')) {
+          var copyText = { cs: ['Kopírovat e-mail', 'Zkopírováno'], en: ['Copy email address', 'Copied'], hu: ['E-mail cím másolása', 'Másolva'] }[data.lang] || ['Kopírovat e-mail', 'Zkopírováno'];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-mail';
+          btn.textContent = copyText[0];
+          btn.addEventListener('click', function () {
+            var done = function () { btn.textContent = copyText[1]; };
+            if (navigator.clipboard) navigator.clipboard.writeText(MAIL_TO).then(done, function () { window.prompt(MAIL_TO, MAIL_TO); });
+            else window.prompt(MAIL_TO, MAIL_TO);
+          });
+          note.insertAdjacentElement('afterend', btn);
+        }
       }
     });
   }
